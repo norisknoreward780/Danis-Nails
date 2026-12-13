@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Vamp Red-to-Black Luxury Background -->
+    <radialGradient id="vampBg" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#6B0F26"/>
+      <stop offset="42%" stop-color="#340612"/>
+      <stop offset="78%" stop-color="#140409"/>
+      <stop offset="100%" stop-color="#070204"/>
+    </radialGradient>
+
+    <!-- Subtle inner crimson glow -->
+    <radialGradient id="crimsonGlow" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#A61C3E" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#4A0A1B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0A0306" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Champagne Gold Chrome Linear Gradient -->
+    <linearGradient id="goldChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4D4"/>
+      <stop offset="25%" stop-color="#E8C680"/>
+      <stop offset="52%" stop-color="#C6984A"/>
+      <stop offset="76%" stop-color="#F6DFA4"/>
+      <stop offset="100%" stop-color="#9A6E2D"/>
+    </linearGradient>
+
+    <!-- Soft Champagne Gold Vertical Gradient -->
+    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2D0"/>
+      <stop offset="50%" stop-color="#DFBA72"/>
+      <stop offset="100%" stop-color="#9E7433"/>
+    </linearGradient>
+
+    <!-- Sculpted Nail Glossy Body -->
+    <linearGradient id="nailBody" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#8C1432"/>
+      <stop offset="48%" stop-color="#450616"/>
+      <stop offset="100%" stop-color="#120307"/>
+    </linearGradient>
+
+    <!-- Glass Light-Line Reflection -->
+    <linearGradient id="lightLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFEAD0" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed dark-red-to-black studio canvas -->
+  <rect width="512" height="512" fill="url(#vampBg)"/>
+  <rect width="512" height="512" fill="url(#crimsonGlow)"/>
+
+  <!-- Double Champagne Gold Fine Frame -->
+  <rect x="28" y="28" width="456" height="456" rx="88" ry="88"
+        fill="none" stroke="url(#goldChrome)" stroke-width="5" opacity="0.95"/>
+  <rect x="44" y="44" width="424" height="424" rx="74" ry="74"
+        fill="none" stroke="url(#goldChrome)" stroke-width="1.6" opacity="0.48"/>
+
+  <!-- Delicate Isolated Gold Chrome Botanical Vine Flourishes -->
+  <g fill="none" stroke="url(#goldChrome)" stroke-width="2.8" stroke-linecap="round" opacity="0.78">
+    <path d="M 84 162 C 88 112, 122 86, 170 84"/>
+    <path d="M 428 350 C 424 400, 390 426, 342 428"/>
+  </g>
+  <g fill="url(#goldChrome)" opacity="0.88">
+    <circle cx="104" cy="122" r="4.5"/>
+    <circle cx="132" cy="98" r="3.4"/>
+    <circle cx="408" cy="390" r="4.5"/>
+    <circle cx="380" cy="414" r="3.4"/>
+  </g>
+
+  <!-- Sculpted Almond Nail Crest Emblem -->
+  <path d="M 256 64
+           C 316 112, 356 194, 352 298
+           C 350 366, 312 426, 256 442
+           C 200 426, 162 366, 160 298
+           C 156 194, 196 112, 256 64 Z"
+        fill="url(#nailBody)" stroke="url(#goldChrome)" stroke-width="5.5"/>
+
+  <!-- Unbroken Salon Light-Line Reflection -->
+  <ellipse cx="212" cy="214" rx="14" ry="80" transform="rotate(-11 212 214)"
+           fill="url(#lightLine)"/>
+
+  <!-- Inner Delicate Crest Hairline -->
+  <path d="M 256 86
+           C 304 128, 336 202, 332 294
+           C 330 352, 300 404, 256 420
+           C 212 404, 182 352, 180 294
+           C 176 202, 208 128, 256 86 Z"
+        fill="none" stroke="url(#goldChrome)" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- Subtle Dark Drop Shadow Behind Monogram "D" for 3D Chrome Relief -->
+  <path fill="#090204" opacity="0.65" fill-rule="evenodd" transform="translate(3, 5)"
+        d="M 198 192
+           L 260 192
+           C 304 192, 326 222, 326 266
+           C 326 312, 302 342, 258 342
+           L 198 342
+           L 198 333
+           L 210 331
+           C 214 330, 216 327, 216 322
+           L 216 212
+           C 216 207, 214 204, 210 203
+           L 198 201
+           Z
+           M 239 207
+           L 239 327
+           L 256 327
+           C 286 327, 300 304, 300 266
+           C 300 228, 286 207, 256 207
+           Z"/>
+
+  <!-- Editorial Serif Monogram "D" in True Metallic Champagne Gold Chrome -->
+  <path fill="url(#goldChrome)" fill-rule="evenodd"
+        d="M 198 192
+           L 260 192
+           C 304 192, 326 222, 326 266
+           C 326 312, 302 342, 258 342
+           L 198 342
+           L 198 333
+           L 210 331
+           C 214 330, 216 327, 216 322
+           L 216 212
+           C 216 207, 214 204, 210 203
+           L 198 201
+           Z
+           M 239 207
+           L 239 327
+           L 256 327
+           C 286 327, 300 304, 300 266
+           C 300 228, 286 207, 256 207
+           Z"/>
+
+  <!-- Champagne Gold 4-Point Chrome Sparkle at Apex Tip -->
+  <path d="M 256 102 L 263 123 L 284 130 L 263 137 L 256 158 L 249 137 L 228 130 L 249 123 Z"
+        fill="url(#goldSoft)"/>
+
+  <!-- Minimal Gold Accent Dot Beneath Monogram -->
+  <circle cx="256" cy="376" r="5" fill="url(#goldChrome)"/>
+  <path d="M 232 376 L 245 376 M 267 376 L 280 376"
+        stroke="url(#goldChrome)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+</svg>
