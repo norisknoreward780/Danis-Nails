@@ -31,6 +31,7 @@ Once published via **GitHub Pages**, Dani can save the academy directly to her p
 ```text
 ├── index.html        # Main Student Edition web app (renamed from danis-pro-nail-tech-academy.html)
 ├── manifest.json     # Web App Manifest for standalone Home Screen launch
+├── sw.js             # Offline Service Worker for Android one-tap install & no-Wi-Fi use
 ├── icon-180.png      # Custom Apple Touch Icon (iPhone / iPad Home Screen)
 ├── icon-192.png      # Custom PWA App Icon (Android)
 ├── icon-512.png      # High-resolution PWA Splash & App Icon
