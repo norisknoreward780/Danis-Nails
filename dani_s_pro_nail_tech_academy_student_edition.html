@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dani's Pro Nail Tech Academy — Student Portal</title>
+  <!-- Google Fonts: Luxury Editorial Serif + Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090608',
+            plum: '#140c10',
+            plumLight: '#1c1117',
+            vamp: '#6e0d25',
+            vampDark: '#2b0610',
+            champagne: '#e6c37a',
+            goldDeep: '#c49645',
+            ivory: '#f7f1eb',
+            taupe: '#bfa9ad',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #090608;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(110, 13, 37, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(196, 150, 69, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, #090608 0%, #11070a 100%);
+      color: #f7f1eb;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Luxury Glass & Vamp Surfaces */
+    .glass-card {
+      background: linear-gradient(160deg, rgba(28, 17, 23, 0.88) 0%, rgba(17, 7, 10, 0.94) 100%);
+      border: 1px solid rgba(230, 195, 122, 0.16);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(230, 195, 122, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .vamp-banner {
+      background: linear-gradient(135deg, #6e0d25 0%, #3a0714 52%, #11070a 100%);
+      border: 1px solid rgba(230, 195, 122, 0.35);
+      box-shadow: 0 14px 40px rgba(110, 13, 37, 0.32), inset 0 1px 0 rgba(230, 195, 122, 0.22);
+    }
+    .gold-chrome-text {
+      background: linear-gradient(135deg, #f8e5b5 0%, #e6c37a 45%, #c49645 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #e6c37a 0%, #c49645 100%);
+      color: #140c10;
+      box-shadow: 0 6px 20px rgba(196, 150, 69, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(230, 195, 122, 0.38);
+    }
+    .vamp-btn {
+      background: linear-gradient(135deg, #82102c 0%, #4b0819 100%);
+      border: 1px solid rgba(230, 195, 122, 0.35);
+      color: #f7f1eb;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .vamp-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d070a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #6e0d25, #c49645);
+      border-radius: 999px;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    /* Bead Button Glow */
+    .bead-done {
+      background: radial-gradient(circle at 32% 30%, #f5d896 0%, #c49645 45%, #6e0d25 100%);
+      border-color: #e6c37a;
+      box-shadow: 0 0 12px rgba(230, 195, 122, 0.45);
+    }
+    /* Subtle Hide Scrollbar for Horizontal Nav on Mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Checkbox Accent */
+    input[type="checkbox"].luxury-check {
+      accent-color: #e6c37a;
+      width: 1.15rem;
+      height: 1.15rem;
+      cursor: pointer;
+    }
+    /* iPhone Standalone Safe-Area Padding */
+    .safe-top {
+      padding-top: env(safe-area-inset-top);
+    }
+  </style>
+
+  <!-- Studio App Icon & Standalone Home Screen Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2E0612">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dani's Academy">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+</head>
+<body class="antialiased selection:bg-vamp selection:text-ivory pb-20">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- STICKY LUXURY MASTERY HEADER -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-champagne/20 shadow-2xl safe-top">
+                Student Portal
+              </span>
+            </div>
+            <p class="text-[11px] text-taupe mt-0.5 hidden sm:block">
+              Celebrity Master Curriculum &bull; Acrylic, Gel &amp; Custom Luxury Artistry
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Stats Pills & Tip Button -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="px-2.5 py-1 rounded-full bg-plumLight border border-champagne/20 text-xs flex items-center gap-1.5">
+            <span class="text-taupe">XP</span>
+            <span id="hdr-xp" class="font-semibold text-champagne">0</span>
+          </div>
+          <div class="px-2.5 py-1 rounded-full bg-plumLight border border-champagne/20 text-xs hidden md:flex items-center gap-1.5">
+            <span class="text-taupe">Tasks</span>
+            <span id="hdr-tasks" class="font-semibold text-ivory">0</span>
+          </div>
+          <div class="px-2.5 py-1 rounded-full bg-plumLight border border-champagne/20 text-xs flex items-center gap-1.5">
+            <span class="text-taupe">Portfolio</span>
+            <span id="hdr-portfolio" class="font-semibold text-ivory">0/12</span>
+          </div>
+          <button onclick="openTipModal(false)" class="gold-btn px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+            <span>&#10024;</span>
+            <span>Dani's Tip</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Live Forward-Only Cumulative XP Bar & Current Read-Only Reward -->
+      <div class="mt-2.5 pt-2 border-t border-champagne/10 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <div class="flex items-center justify-between sm:justify-start gap-2 min-w-[210px]">
+          <span id="hdr-level-badge" class="text-xs font-semibold text-champagne tracking-wide">
+            Lv. 1 &bull; The Scientist
+          </span>
+          <span id="hdr-xp-fraction" class="text-[11px] text-taupe">0 / 500 XP</span>
+        </div>
+        <div class="flex-1 h-2.5 rounded-full bg-plumLight border border-champagne/15 overflow-hidden relative">
+          <div id="hdr-xp-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #6e0d25 0%, #c49645 65%, #f5d896 100%);"></div>
+        </div>
+        <div class="text-[11px] text-taupe truncate max-w-full sm:max-w-[290px]" title="Milestone Reward">
+          <span class="text-champagne/90 font-medium">Milestone Reward:</span>
+          <span id="hdr-reward" class="text-ivory/90">New Swatch Sticks &amp; Desk Display Frame</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLEEK PILL NAVIGATION BAR -->
+    <nav class="border-t border-champagne/10 bg-plum/85">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer">
+          1. Studio Dashboard
+        </button>
+        <button data-tab="curriculum" onclick="switchTab('curriculum')" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer">
+          2. 16-Week Curriculum &amp; Reference
+        </button>
+        <button data-tab="trends" onclick="switchTab('trends')" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer">
+          3. 2026–27 Trend Labs &amp; Portfolio
+        </button>
+        <button data-tab="vault" onclick="switchTab('vault')" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer">
+          4. Dani's 32-Hack Vault
+        </button>
+        <button data-tab="critique" onclick="switchTab('critique')" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer">
+          5. 4-Angle Critique, Cards &amp; Quiz
+        </button>
+        <button data-tab="ceo" onclick="switchTab('ceo')" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer">
+          6. Studio CEO Hub
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- ==================== TAB 1: STUDIO DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-section space-y-6">
+      <!-- Persistent Dani's Tip Banner -->
+      <div class="vamp-banner rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="dash-tip-num" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-widest uppercase bg-champagne/20 text-champagne border border-champagne/40">
+                DANI'S TIP &bull; #1 OF 32
+              </span>
+              <span id="dash-tip-cat" class="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-obsidian/60 text-taupe border border-champagne/20">
+                Category
+              </span>
+            </div>
+            <h2 id="dash-tip-title" class="font-editorial text-2xl sm:text-3xl font-bold text-ivory">
+              Loading today's master tip...
+            </h2>
+            <p id="dash-tip-hack" class="text-sm text-ivory/90 leading-relaxed"></p>
+            <p id="dash-tip-why" class="text-xs text-champagne/90 italic"></p>
+          </div>
+          <div class="flex sm:flex-row md:flex-col gap-2 shrink-0">
+            <button id="dash-tip-fav-btn" onclick="toggleCurrentTipFavorite()" class="px-4 py-2 rounded-xl bg-obsidian/70 hover:bg-obsidian border border-champagne/30 text-xs font-medium text-ivory flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>&#9825;</span> <span>Save Tip</span>
+            </button>
+            <button onclick="switchTab('vault')" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>Open 32-Hack Vault</span> <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Week Spotlight + Level Milestones -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Active Week Spotlight Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 lg:col-span-2 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-champagne">
+                Active Studio Focus
+              </span>
+              <span id="dash-week-xp" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-vamp/60 text-champagne border border-champagne/30">
+                250 XP
+              </span>
+            </div>
+            <h3 id="dash-week-title" class="font-editorial text-2xl sm:text-3xl font-bold text-ivory mt-1">
+              Week 1: Foundations
+            </h3>
+            <p id="dash-week-trend" class="text-xs text-champagne/90 mt-1"></p>
+            <p id="dash-week-brief" class="text-sm text-taupe mt-2.5 leading-relaxed"></p>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-champagne/10">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-taupe">Week Progress</span>
+              <span id="dash-week-progress-text" class="text-ivory font-semibold">0 / 0 tasks</span>
+            </div>
+            <div class="h-2 rounded-full bg-obsidian border border-champagne/15 overflow-hidden">
+              <div id="dash-week-progress-bar" class="h-full rounded-full bg-gradient-to-r from-vamp to-champagne transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="dash-continue-btn" onclick="jumpToActiveWeek()" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                Continue Active Week &rarr;
+              </button>
+              <button onclick="switchTab('trends')" class="vamp-btn px-4 py-2.5 rounded-xl text-xs font-medium cursor-pointer">
+                Launch a Trend Boss Lab
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Level Roadmap Summary (Read-Only) -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-editorial text-xl font-bold text-ivory">Mastery Levels &amp; Rewards</h3>
+            <p class="text-[11px] text-taupe mt-0.5">Forward-only cumulative XP — your progress never resets.</p>
+          </div>
+          <div id="dash-levels-list" class="mt-3 space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Focus & Flow Timer + 100-Bead Ratio Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 4-Stage Focus & Flow Timer -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-editorial text-2xl font-bold text-ivory">Focus &amp; Flow Timer</h3>
+              <span id="timer-mode-label" class="text-[11px] px-2.5 py-0.5 rounded-full bg-vamp/50 text-champagne border border-champagne/30">
+                Studio Sprint
+              </span>
+            </div>
+            <p class="text-xs text-taupe mt-0.5">Structured micro-sprints &amp; exact bench/lamp timers with gentle chime.</p>
+          </div>
+
+          <!-- Circular SVG Countdown -->
+          <div class="my-5 flex flex-col items-center justify-center">
+            <div class="relative w-44 h-44 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="rgba(230,195,122,0.14)" stroke-width="6" fill="none" />
+                <circle id="timer-ring" cx="60" cy="60" r="52" stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="326.73" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.35s linear;" />
+                <defs>
+                  <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e6c37a" />
+                    <stop offset="100%" stop-color="#8f1433" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="timer-display" class="font-sans text-4xl font-bold tracking-wider text-ivory">15:00</span>
+                <span id="timer-status" class="text-[11px] text-taupe mt-1">Ready</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2.5 mt-4">
+              <button id="timer-start-btn" onclick="startTimer()" class="gold-btn px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Start</button>
+              <button onclick="pauseTimer()" class="px-4 py-2 rounded-xl bg-plumLight border border-champagne/25 text-xs font-medium text-ivory hover:border-champagne/60 cursor-pointer">Pause</button>
+              <button onclick="resetTimer()" class="px-4 py-2 rounded-xl bg-plumLight border border-champagne/25 text-xs font-medium text-taupe hover:text-ivory cursor-pointer">Reset</button>
+            </div>
+          </div>
+
+          <!-- 4 Studio Flow Presets -->
+          <div class="space-y-3 pt-3 border-t border-champagne/10">
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-champagne font-semibold mb-1.5">4-Stage Studio Flow Presets</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="setTimerPreset(900, 'Sprint 1: Fast Recall')" class="p-2 rounded-lg bg-obsidian/70 hover:bg-vamp/40 border border-champagne/20 text-left text-[11px] cursor-pointer transition">
+                  <div class="font-semibold text-ivory">Sprint 1 &bull; 15m</div>
+                  <div class="text-taupe text-[10px]">Fast Recall &amp; Quiz</div>
+                </button>
+                <button onclick="setTimerPreset(1200, 'Sprint 2: Rep Drill')" class="p-2 rounded-lg bg-obsidian/70 hover:bg-vamp/40 border border-champagne/20 text-left text-[11px] cursor-pointer transition">
+                  <div class="font-semibold text-ivory">Sprint 2 &bull; 20m</div>
+                  <div class="text-taupe text-[10px]">Single-Skill Rep Drill</div>
+                </button>
+                <button onclick="setTimerPreset(2400, 'Sprint 3: Trend Boss')" class="p-2 rounded-lg bg-obsidian/70 hover:bg-vamp/40 border border-champagne/20 text-left text-[11px] cursor-pointer transition">
+                  <div class="font-semibold text-ivory">Sprint 3 &bull; 40m</div>
+                  <div class="text-taupe text-[10px]">Trend Boss Build</div>
+                </button>
+                <button onclick="setTimerPreset(600, 'Sprint 4: 4-Angle Log')" class="p-2 rounded-lg bg-obsidian/70 hover:bg-vamp/40 border border-champagne/20 text-left text-[11px] cursor-pointer transition">
+                  <div class="font-semibold text-ivory">Sprint 4 &bull; 10m</div>
+                  <div class="text-taupe text-[10px]">4-Angle Photo &amp; Log</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5 Quick Bench Timers -->
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-champagne font-semibold mb-1.5">Quick Bench &amp; Lamp Timers</p>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setTimerPreset(5, '5s Flash Cure', true)" class="px-2.5 py-1.5 rounded-lg bg-plumLight hover:bg-vamp/50 border border-champagne/25 text-[11px] text-ivory cursor-pointer">5s Flash</button>
+                <button onclick="setTimerPreset(10, '10s Flash Cure', true)" class="px-2.5 py-1.5 rounded-lg bg-plumLight hover:bg-vamp/50 border border-champagne/25 text-[11px] text-ivory cursor-pointer">10s Flash</button>
+                <button onclick="setTimerPreset(15, '15s Acrylic Dome', true)" class="px-2.5 py-1.5 rounded-lg bg-plumLight hover:bg-vamp/50 border border-champagne/25 text-[11px] text-ivory cursor-pointer">15s Dome</button>
+                <button onclick="setTimerPreset(20, '20s Chrome Window', true)" class="px-2.5 py-1.5 rounded-lg bg-plumLight hover:bg-vamp/50 border border-champagne/25 text-[11px] text-ivory cursor-pointer">20s Chrome</button>
+                <button onclick="setTimerPreset(60, '60s Full Lamp Cure', true)" class="px-2.5 py-1.5 rounded-lg bg-plumLight hover:bg-vamp/50 border border-champagne/25 text-[11px] text-ivory cursor-pointer">60s Full</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 100-Bead Acrylic Ratio Grid -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-editorial text-2xl font-bold text-ivory">100-Bead Acrylic Ratio Grid</h3>
+                <p class="text-xs text-taupe">5 Days &times; 20 Beads &bull; Tap each bead once it passes the 1.5:1 15-second dome test.</p>
+              </div>
+              <div class="text-right">
+                <span id="bead-counter" class="text-lg font-bold text-champagne">0 / 100</span>
+                <p class="text-[10px] text-taupe">Milestones: 20 (+30 XP), 50 (+50 XP), 100 (+100 XP)</p>
+              </div>
+            </div>
+
+            <!-- Visual Ratio Key -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 my-4 text-[11px]">
+              <div class="p-2.5 rounded-xl bg-obsidian/70 border border-champagne/15">
+                <span class="font-semibold text-rose-300">Too Wet (Runny)</span>
+                <p class="text-taupe mt-0.5">Glossy, flattens in 3s, liquid ring &rarr; blot brush 2s on towel.</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-vamp/30 border border-champagne/40">
+                <span class="font-semibold text-champagne">Perfect Medium (1.5:1)</span>
+                <p class="text-ivory/90 mt-0.5">Satin pearl dome, self-levels smoothly over 10–15s, zero ring.</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-obsidian/70 border border-champagne/15">
+                <span class="font-semibold text-amber-200/80">Too Dry (Marbled)</span>
+                <p class="text-taupe mt-0.5">Powdery/crumbly &rarr; wipe less monomer off brush rim.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Rows x 20 Beads -->
+          <div id="bead-grid-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 16-WEEK CURRICULUM & TECH REFERENCE ==================== -->
+    <section id="tab-curriculum" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ivory">16-Week Mastery Curriculum</h2>
+          <p class="text-xs sm:text-sm text-taupe mt-1">Technique-first celebrity training: master craft Weeks 1–12, launch your brand Weeks 13–16.</p>
+        </div>
+        <button onclick="document.getElementById('tech-ref-section').scrollIntoView({behavior:'smooth'})" class="vamp-btn px-4 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer">
+          Jump to Master Tech Reference Tables &darr;
+        </button>
+      </div>
+
+      <!-- Phase Filter Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setPhaseFilter('all')" data-phase="all" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">All Phases</button>
+        <button onclick="setPhaseFilter(1)" data-phase="1" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">Phase 1: Foundations (Wks 1–2)</button>
+        <button onclick="setPhaseFilter(2)" data-phase="2" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">Phase 2: Acrylic &amp; Structure (Wks 3–6)</button>
+        <button onclick="setPhaseFilter(3)" data-phase="3" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">Phase 3: Modern Gel &amp; BIAB (Wks 7–9)</button>
+        <button onclick="setPhaseFilter(4)" data-phase="4" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">Phase 4: Custom Artistry (Wks 10–12)</button>
+        <button onclick="setPhaseFilter(5)" data-phase="5" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer">Phase 5: Studio CEO (Wks 13–16)</button>
+      </div>
+
+      <!-- Phase 5 Technique-First Mastery Gate Banner -->
+      <div id="phase5-gate-banner" class="hidden glass-card rounded-2xl p-4 border-champagne/40 bg-vamp/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-champagne">Technique-First Mastery Gate</span>
+          <p class="text-xs text-ivory/90 mt-0.5">
+            Recommended after completing Weeks 1–12. You are welcome to read ahead and prepare anytime!
+          </p>
+        </div>
+        <div class="shrink-0 text-right">
+          <span id="w1-12-pct" class="text-lg font-bold text-champagne">0%</span>
+          <p class="text-[10px] text-taupe">Weeks 1–12 Technical Mastery</p>
+        </div>
+      </div>
+
+      <!-- Weekly Cards Container -->
+      <div id="curriculum-weeks-container" class="space-y-4"></div>
+
+      <!-- MASTER TECH QUICK REFERENCE LIBRARY (READ-ONLY) -->
+      <div id="tech-ref-section" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 mt-8">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-champagne">Locked Mentor Reference</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ivory">Master Tech Quick Reference Library</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setRefTab('anatomy')" data-ref="anatomy" class="ref-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer">1. Nail Anatomy (8)</button>
+          <button onclick="setRefTab('efile')" data-ref="efile" class="ref-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer">2. E-File Bits &amp; RPM</button>
+          <button onclick="setRefTab('diagnostics')" data-ref="diagnostics" class="ref-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer">3. Lifting &amp; Gel Diagnostics</button>
+          <button onclick="setRefTab('systems')" data-ref="systems" class="ref-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer">4. Enhancement Matrix</button>
+          <button onclick="setRefTab('sanitation')" data-ref="sanitation" class="ref-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer">5. Sanitation &amp; Red Flags</button>
+        </div>
+        <div id="ref-table-container" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 2026-2027 TREND BOSS LABS & 12-SET PORTFOLIO ==================== -->
+    <section id="tab-trends" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ivory">2026–2027 Trend Labs &amp; Portfolio Wall</h2>
+          <p class="text-xs sm:text-sm text-taupe mt-1">Master viral luxury builds and document your 12-Set Custom Portfolio.</p>
+        </div>
+        <div class="flex bg-plumLight p-1 rounded-full border border-champagne/20 self-start">
+          <button onclick="setTrendSub('labs')" id="sub-btn-labs" class="px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">7 Trend Boss Labs</button>
+          <button onclick="setTrendSub('portfolio')" id="sub-btn-portfolio" class="px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">12-Set Portfolio Wall</button>
+        </div>
+      </div>
+
+      <!-- Sub-view A: 7 Trend Boss Labs -->
+      <div id="trend-sub-labs" class="space-y-4"></div>
+
+      <!-- Sub-view B: 12-Set Portfolio Trophy Wall -->
+      <div id="trend-sub-portfolio" class="hidden space-y-6">
+        <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-editorial text-xl font-bold text-ivory">Weeks 10–12 Custom Portfolio Challenge (2026–2027 Edition)</h3>
+            <p class="text-xs text-taupe">Upload photos directly from your phone or computer — photos are automatically optimized to save offline.</p>
+          </div>
+          <span id="portfolio-wall-count" class="px-3 py-1 rounded-full bg-vamp/50 border border-champagne/30 text-xs font-bold text-champagne">0 / 12 Completed</span>
+        </div>
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DANI'S 32-HACK VAULT ==================== -->
+    <section id="tab-vault" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ivory">Dani's Pro Hacks &amp; Shortcuts Vault</h2>
+          <p class="text-xs sm:text-sm text-taupe mt-1">32 celebrity master-tech shortcuts to make advanced techniques smoother, cleaner, and faster.</p>
+        </div>
+        <button onclick="openRandomTip()" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer">
+          &#10024; Draw Random Tip
+        </button>
+      </div>
+
+      <!-- Search + Category Filters -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <input id="vault-search" type="text" oninput="renderVault()" placeholder="Search hacks (e.g., chrome, apex, cuticle, Baccarat, French, wrinkles)..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-champagne/25 text-sm text-ivory placeholder-taupe/60 focus:outline-none focus:border-champagne" />
+        <div id="vault-cat-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Tips Grid -->
+      <div id="vault-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 5: 4-ANGLE CRITIQUE, FLASHCARDS & QUIZ ==================== -->
+    <section id="tab-critique" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ivory">Critique Lab, Flashcards &amp; Quiz Studio</h2>
+          <p class="text-xs sm:text-sm text-taupe mt-1">Grade your 4-angle structure like a master educator and sharpen your chemistry recall.</p>
+        </div>
+        <div class="flex bg-plumLight p-1 rounded-full border border-champagne/20 self-start flex-wrap">
+          <button onclick="setCritiqueSub('scorer')" id="csub-btn-scorer" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">4-Angle Critique</button>
+          <button onclick="setCritiqueSub('cards')" id="csub-btn-cards" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">3D Flashcards (16)</button>
+          <button onclick="setCritiqueSub('quiz')" id="csub-btn-quiz" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">5-Q Studio Quiz</button>
+        </div>
+      </div>
+
+      <!-- Sub-view A: 10-Point 4-Angle Self-Critique Scorer -->
+      <div id="critique-sub-scorer" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Scorer Form -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6 lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-editorial text-2xl font-bold text-ivory">10-Point Self-Critique Rubric</h3>
+              <span class="text-[11px] text-taupe">Inspect: Top &bull; Side &bull; Barrel &bull; Cuticle</span>
+            </div>
+            <input id="critique-set-name" type="text" placeholder="Practice Set Name (e.g., Week 5 Sculpted Coffin / Vamp Chrome Set)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-champagne/25 text-sm text-ivory placeholder-taupe/60 focus:outline-none focus:border-champagne" />
+
+            <div id="critique-criteria-list" class="space-y-2.5"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div>
+                <label class="text-[11px] font-semibold text-champagne block mb-1">1 Big Win Today</label>
+                <textarea id="critique-win" rows="2" placeholder="What looked crisp and clean?" class="w-full px-3 py-2 rounded-xl bg-obsidian/80 border border-champagne/20 text-xs text-ivory placeholder-taupe/60 focus:outline-none focus:border-champagne"></textarea>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-champagne block mb-1">1 Exact Fix for Next Set</label>
+                <textarea id="critique-fix" rows="2" placeholder="One micro-adjustment for next time..." class="w-full px-3 py-2 rounded-xl bg-obsidian/80 border border-champagne/20 text-xs text-ivory placeholder-taupe/60 focus:outline-none focus:border-champagne"></textarea>
+              </div>
+            </div>
+
+            <button onclick="saveCritiqueLog()" class="gold-btn w-full py-3 rounded-xl text-sm font-bold cursor-pointer">
+              Save Critique Log &amp; Claim +40 XP
+            </button>
+          </div>
+
+          <!-- Live Mastery Gauge & Coaching Feedback -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="glass-card rounded-2xl p-5 text-center space-y-2">
+              <span class="text-[10px] uppercase tracking-widest text-taupe font-semibold">Live Mastery Gate Score</span>
+              <div class="font-editorial text-5xl font-bold text-ivory">
+                <span id="critique-live-score" class="gold-chrome-text">0</span>
+                <span class="text-2xl text-taupe">/ 20</span>
+              </div>
+              <div id="critique-gate-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-vamp/60 text-rose-200 border border-rose-400/30">
+                KEEP REFINING (TARGET 16+)
+              </div>
+            </div>
+
+            <!-- Auto-Generated Celebrity Tech Coaching -->
+            <div class="glass-card rounded-2xl p-5 space-y-2.5">
+              <h4 class="font-editorial text-xl font-bold text-champagne">Celebrity Tech Coaching Feedback</h4>
+              <div id="critique-coaching-box" class="text-xs text-taupe space-y-2">
+                Score each criterion above to receive targeted refinement tips for any 0 or 1 scores.
+              </div>
+            </div>
+
+            <!-- SVG Progression Chart -->
+            <div class="glass-card rounded-2xl p-5 space-y-2">
+              <h4 class="font-editorial text-xl font-bold text-ivory">Score Progression Chart</h4>
+              <div id="critique-chart-container" class="w-full h-40 flex items-center justify-center text-xs text-taupe">
+                Log your first critique to see your progression curve.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Critique History -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h4 class="font-editorial text-2xl font-bold text-ivory">Saved Critique Trophy Log</h4>
+          <div id="critique-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Sub-view B: 3D Flip Flashcards -->
+      <div id="critique-sub-cards" class="hidden max-w-2xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs">
+          <span id="fc-counter" class="text-champagne font-semibold">Card 1 of 16</span>
+          <span id="fc-mastered-count" class="text-taupe">0 / 16 Mastered</span>
+        </div>
+
+        <div class="perspective-1000 cursor-pointer" onclick="flipFlashcard()">
+          <div id="fc-inner" class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-face glass-card rounded-2xl p-6 sm:p-8 border-champagne/30">
+              <div class="flex items-center justify-between">
+                <span id="fc-phase" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-vamp/50 text-champagne border border-champagne/30">Phase 1</span>
+                <span class="text-[11px] text-taupe">Tap card to reveal answer</span>
+              </div>
+              <div class="my-auto py-6 text-center">
+                <h3 id="fc-question" class="font-editorial text-2xl sm:text-3xl font-bold text-ivory leading-snug"></h3>
+              </div>
+              <div class="text-center text-[11px] text-champagne/80">Active Recall &bull; Question</div>
+            </div>
+            <!-- Back -->
+            <div class="flip-face flip-back vamp-banner rounded-2xl p-6 sm:p-8">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-champagne/20 text-champagne border border-champagne/40">Master Answer</span>
+                <span class="text-[11px] text-ivory/70">Tap to flip back</span>
+              </div>
+              <div class="my-auto py-6 text-center">
+                <p id="fc-answer" class="text-sm sm:text-base text-ivory leading-relaxed font-medium"></p>
+              </div>
+              <div class="text-center text-[11px] text-champagne">Pro Nail Tech Standard</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-plumLight border border-champagne/25 text-xs font-medium text-ivory hover:border-champagne cursor-pointer">&larr; Prev</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-plumLight border border-champagne/25 text-xs font-medium text-ivory hover:border-champagne cursor-pointer">Next &rarr;</button>
+            <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl bg-plumLight border border-champagne/25 text-xs font-medium text-taupe hover:text-ivory cursor-pointer">Shuffle</button>
+          </div>
+          <button id="fc-master-btn" onclick="toggleFlashcardMastered()" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+            &#10003; Mark Mastered
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-view C: Rapid-Fire 5-Question Studio Quiz -->
+      <div id="critique-sub-quiz" class="hidden max-w-2xl mx-auto glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-editorial text-2xl font-bold text-ivory">Rapid-Fire 5-Question Studio Quiz</h3>
+            <p class="text-xs text-taupe">Draws 5 random questions from all 5 phases. Earn +25 XP on completion!</p>
+          </div>
+          <button onclick="startNewQuiz()" class="vamp-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">New 5-Q Set</button>
+        </div>
+        <div id="quiz-body" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: STUDIO CEO HUB ==================== -->
+    <section id="tab-ceo" class="tab-section hidden space-y-6">
+      <div>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ivory">Studio CEO Hub (Edmonton / Alberta)</h2>
+        <p class="text-xs sm:text-sm text-taupe mt-1">Profitable CAD pricing calculator, AHS &amp; City of Edmonton compliance, and your pro starter kit.</p>
+      </div>
+
+      <!-- CAD Pricing & Profit Calculator -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <h3 class="font-editorial text-2xl font-bold text-ivory mb-4">CAD Cost-Per-Set &amp; Profit Calculator</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="text-taupe block mb-1">Consumables Cost ($ CAD)</label>
+              <input id="calc-consumables" type="number" value="10" min="0" oninput="updatePricingCalc()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-champagne/25 text-ivory focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label class="text-taupe block mb-1">Hourly Overhead ($ CAD)</label>
+              <input id="calc-overhead" type="number" value="9" min="0" oninput="updatePricingCalc()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-champagne/25 text-ivory focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label class="text-taupe block mb-1">Target Hourly Wage ($ CAD)</label>
+              <input id="calc-wage" type="number" value="40" min="0" oninput="updatePricingCalc()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-champagne/25 text-ivory focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label class="text-taupe block mb-1">Service Duration (Hours)</label>
+              <input id="calc-hours" type="number" value="2" min="0.5" step="0.25" oninput="updatePricingCalc()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-champagne/25 text-ivory focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label class="text-taupe block mb-1">Length Surcharge</label>
+              <select id="calc-length" onchange="updatePricingCalc()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-champagne/25 text-ivory focus:outline-none focus:border-champagne">
+                <option value="0">Short (+$0)</option>
+                <option value="10" selected>Medium (+$10)</option>
+                <option value="20">Long (+$20)</option>
+                <option value="30">XL (+$30)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-taupe block mb-1">Custom Art Tier</label>
+              <select id="calc-art" onchange="updatePricingCalc()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-champagne/25 text-ivory focus:outline-none focus:border-champagne">
+                <option value="0">Solid Color (+$0)</option>
+                <option value="18">Tier 1 Minimalist / Chrome / French (+$18)</option>
+                <option value="35" selected>Tier 2 Aura / Isolated Chrome / Prints (+$35)</option>
+                <option value="60">Tier 3 10-Finger 3D / Baccarat / Charms (+$60)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 vamp-banner rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-champagne font-bold">Recommended Client Menu Price</span>
+              <div id="calc-total" class="font-editorial text-5xl font-bold text-ivory mt-1">$153 CAD</div>
+            </div>
+            <div class="space-y-2 text-xs border-t border-champagne/20 pt-3">
+              <div class="flex justify-between">
+                <span class="text-taupe">Hard Costs (Consumables + Overhead)</span>
+                <span id="calc-costs" class="text-ivory font-semibold">$28.00 CAD</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-taupe">Estimated Net Profit (Your Take-Home)</span>
+                <span id="calc-profit" class="text-champagne font-bold">$125.00 CAD</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-taupe">Effective Hourly Rate</span>
+                <span id="calc-hourly" class="text-ivory font-semibold">$62.50 / hr</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-taupe">Recommended Booking Deposit</span>
+                <span class="text-champagne font-semibold">$25.00 CAD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Checklists Side by Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Alberta & Edmonton Compliance Checklist -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-editorial text-2xl font-bold text-ivory">Alberta &amp; Edmonton Launch Checklist</h3>
+              <p class="text-xs text-taupe">AHS Personal Services &amp; City of Edmonton compliance.</p>
+            </div>
+            <span id="ceo-check-count" class="text-xs font-bold text-champagne">0 / 12</span>
+          </div>
+          <div id="ceo-checklist-container" class="space-y-2"></div>
+        </div>
+
+        <!-- Professional Starter Kit Inventory -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-editorial text-2xl font-bold text-ivory">Pro Starter Kit Inventory</h3>
+              <p class="text-xs text-taupe">Check off each salon-grade tool as you build your desk.</p>
+            </div>
+            <span id="kit-check-count" class="text-xs font-bold text-champagne">0 / 16</span>
+          </div>
+          <div id="kit-checklist-container" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== DANI'S TIP SPOTLIGHT MODAL ==================== -->
+  <div id="tip-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="vamp-banner rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 relative shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="modal-tip-badge" class="px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-champagne/20 text-champagne border border-champagne/40">
+            DANI'S TIP &bull; #1 OF 32
+          </span>
+          <span id="modal-tip-cat" class="px-2.5 py-1 rounded-full text-[10px] bg-obsidian/70 text-taupe border border-champagne/20">
+            Category
+          </span>
+        </div>
+        <button onclick="closeTipModal()" class="text-taupe hover:text-ivory text-lg leading-none px-2 py-1 cursor-pointer" aria-label="Close">&times;</button>
+      </div>
+
+      <div>
+        <h3 id="modal-tip-title" class="font-editorial text-3xl font-bold text-ivory leading-tight"></h3>
+      </div>
+
+      <div class="space-y-3">
+        <div class="p-4 rounded-2xl bg-obsidian/65 border border-champagne/25">
+          <p class="text-[10px] uppercase tracking-widest text-champagne font-bold mb-1">The Easier Way</p>
+          <p id="modal-tip-hack" class="text-sm text-ivory leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-plum/60 border border-champagne/15">
+          <p class="text-[10px] uppercase tracking-widest text-taupe font-bold mb-1">Why It Works</p>
+          <p id="modal-tip-why" class="text-xs text-taupe leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="modal-claim-btn" onclick="claimDailyTipXP()" class="gold-btn py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+          &#10024; Claim +15 XP
+        </button>
+        <button id="modal-fav-btn" onclick="toggleCurrentTipFavorite()" class="py-2.5 rounded-xl bg-obsidian/70 hover:bg-obsidian border border-champagne/30 text-xs font-semibold text-ivory cursor-pointer">
+          &#9825; Save to Favorites
+        </button>
+        <button onclick="peekNextTip()" class="py-2.5 rounded-xl bg-plumLight/80 hover:bg-plumLight border border-champagne/20 text-xs font-medium text-taupe hover:text-ivory cursor-pointer">
+          Peek Next Tip &rarr;
+        </button>
+        <button onclick="closeTipModal()" class="vamp-btn py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+          Enter Studio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL-UP CELEBRATION MODAL ==================== -->
+  <div id="levelup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="vamp-banner rounded-3xl max-w-md w-full p-7 text-center space-y-4 shadow-2xl">
+      <div class="text-4xl">&#10024;</div>
+      <span class="text-[11px] uppercase tracking-widest text-champagne font-bold">Mastery Level Unlocked</span>
+      <h3 id="lvlup-title" class="font-editorial text-4xl font-bold text-ivory">Level 2: The Architect</h3>
+      <p class="text-xs text-taupe">You've earned your next milestone reward:</p>
+      <div id="lvlup-reward" class="p-3.5 rounded-2xl bg-obsidian/70 border border-champagne/40 text-sm font-semibold text-champagne"></div>
+      <button onclick="document.getElementById('levelup-modal').classList.add('hidden');document.getElementById('levelup-modal').classList.remove('flex');" class="gold-btn w-full py-3 rounded-xl text-xs font-bold cursor-pointer">
+        Keep Building Momentum
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // LOCKED READ-ONLY MENTOR CURRICULUM DATA (STUDENT PRIVILEGE ONLY)
+    // =========================================================================
+
+    const LEVELS = [
+      { level: 1, title: 'The Scientist', min: 0, max: 500, reward: 'New Swatch Sticks & Desk Display Frame' },
+      { level: 2, title: 'The Architect', min: 500, max: 1850, reward: 'Kolinsky #8/#10 Brush or Pro Bit Kit Upgrade' },
+      { level: 3, title: 'The Gel Specialist', min: 1850, max: 2950, reward: 'Jelly & Velvet Cat-Eye Gel Trio' },
+      { level: 4, title: 'The Custom Designer', min: 2950, max: 4500, reward: 'Luxury Chrome & 3D Charm Kit' },
+      { level: 5, title: 'The Brand Owner', min: 4500, max: 6200, reward: 'Grand Opening Studio Celebration' }
+    ];
+
+    const TIPS_32 = [
+      { id: 1, cat: 'Acrylic & Bead Control', title: 'The 2-Second Towel Blot', hack: 'If your acrylic bead looks too glossy on the brush, touch the belly of the brush to a lint-free paper towel for 2 seconds before placing it on the nail.', why: 'Wicks away excess EMA monomer instantly so the bead settles into a satin 1.5:1 dome instead of flooding cuticles.' },
+      { id: 2, cat: 'Acrylic & Bead Control', title: '45° Downward Finger Tilt', hack: 'Always point your practice finger or client finger downward at a 45° angle when placing Zone 3 near the cuticle.', why: 'Gravity pulls the acrylic smoothly toward the apex instead of backward into living skin.' },
+      { id: 3, cat: 'Acrylic & Bead Control', title: 'Pat, Never Brush Back-and-Forth', hack: 'Press and pat your acrylic bead into place with the belly of the brush rather than painting it like polish.', why: 'Brushing back-and-forth whips air bubbles into clear acrylic and drags product away from the stress zone.' },
+      { id: 4, cat: 'Acrylic & Bead Control', title: 'The 1mm Hairline Cuticle Gap', hack: 'Place your Zone 3 bead 2mm away from the cuticle, then gently nudge it upward with the very tip of your brush, stopping a microscopic hairline shy of skin.', why: 'Eliminates cuticle flooding, prevents HEMA/monomer sensitization, and guarantees zero cuticle lifting.' },
+      { id: 5, cat: 'Acrylic & Bead Control', title: 'Tailor Paper Forms Before Placing', hack: 'Always trim a small "smile cut" in the center and "ear cuts" at the sidewalls of your paper form using curved scissors.', why: 'Custom-tailored forms hug every nail bed with zero gaps, preventing acrylic seepage underneath.' },
+      { id: 6, cat: 'Acrylic & Bead Control', title: 'Save Your Kolinsky Brush Tip', hack: 'Swish your brush gently in clean monomer and wipe flat in one direction along a lint-free wipe between every bead—never scrub it against the glass dish.', why: 'Keeps the belly smooth and the tip razor-pointed so you never get dried polymer clumps.' },
+      { id: 7, cat: 'BIAB & Gel Mastery', title: 'Palm-Up 8-Second Gravity Apex', hack: 'After floating your BIAB structure bead, flip the hand palm-up (nail facing the floor) for 5–10 seconds before curing.', why: 'Gravity pulls self-leveling builder gel into a balanced center spine, creating a crisp apex with zero finish filing.' },
+      { id: 8, cat: 'BIAB & Gel Mastery', title: 'The Unbroken Oval Light-Line Check', hack: 'Hold the nail under your overhead desk lamp and tilt it gently—if the light reflection wobbles, glide a 7mm liner brush over the dip before curing.', why: 'Fixing dips while gel is uncured takes 3 seconds and saves 15 minutes of hand-filing.' },
+      { id: 9, cat: 'BIAB & Gel Mastery', title: '3-Second Entrance Flash-Cure for Heat Spikes', hack: 'For thick builder gels or sensitive clients, hold the hand at the front entrance of the lamp for 3 seconds, pull out 2 seconds, then insert fully on Low-Heat Mode.', why: 'Slows the exothermic polymerization reaction so clients never feel a painful burning heat spike.' },
+      { id: 10, cat: 'BIAB & Gel Mastery', title: 'Whisper-Thin Dark Gel Coats', hack: 'Apply black, oxblood red, and espresso gel polish in 2–3 ultra-thin, almost sheer coats and full-cure every layer.', why: 'Heavy dark pigments block UV photons; thick coats cure on top while staying wet underneath, causing wrinkling.' },
+      { id: 11, cat: 'BIAB & Gel Mastery', title: 'Acetone Cuticle Melt on Gel-X', hack: 'After curing Soft Gel (Gel-X) tips, lightly bevel the cuticle seam with a fine bit, then swipe a tiny dot of acetone along the seam with a clean brush.', why: 'Chemically melts the soft gel edge completely flush into the natural nail for a seamless, zero-ledge grow-out.' },
+      { id: 12, cat: 'BIAB & Gel Mastery', title: '45° Bubble-Free Gel-X Roll-Down', hack: 'Seat the soft gel tip 1–2mm from the cuticle at a 45° angle and slowly roll downward toward the free edge.', why: 'Pushes air cleanly out the front so zero air pockets get trapped (preventing lifting and greenies).' },
+      { id: 13, cat: 'Chrome & 2026–27 Trends', title: 'Matte + 99% Alcohol Chrome Barrier', hack: 'Before isolated chrome art, cure Matte Top Coat for 60s and scrub thoroughly with 99% isopropyl alcohol.', why: 'Removes any slick residue so stray chrome powder will not cling to the background—only your raised glossy lines.' },
+      { id: 14, cat: 'Chrome & 2026–27 Trends', title: 'Base Coat Under Top Coat Chrome Lock', hack: 'After burnishing chrome and dusting off excess, seal the nail with a thin coat of Base Coat first, cure, then finish with High-Gloss Top Coat.', why: 'Chrome is slippery; base coat acts as double-sided tape so mirror chrome never chips off the free edge.' },
+      { id: 15, cat: 'Chrome & 2026–27 Trends', title: 'Baccarat Alternating Rib Flash-Cure', hack: 'When piping 3D vertical Baccarat crystal ribs, pipe ribs #1, #3, and #5 first and flash-cure 10s, then pipe #2 and #4 in between.', why: 'Prevents adjacent clear 3D gel ridges from self-leveling together into one flat blob.' },
+      { id: 16, cat: 'Chrome & 2026–27 Trends', title: 'Skip Top Coat Over 3D Crystal Ribs', hack: 'Use thick no-wipe clear 3D builder gel for Baccarat ribs and water drops, and never top-coat over them at the end.', why: 'Full top coat fills in the valleys and erases the sharp architectural crystal texture.' },
+      { id: 17, cat: 'Chrome & 2026–27 Trends', title: '4-Side Magnet Hover for Velvet Cat-Eye', hack: 'Hover a cylindrical magnet around all four sides of the nail—never directly on top—then flash-cure immediately for 10 seconds.', why: 'Pushes fine magnetic particles into a luminous floating velvet cloud and locks them before they drift.' },
+      { id: 18, cat: 'Chrome & 2026–27 Trends', title: 'Jelly-Glaze Seam Melt for Ombré', hack: 'After sponging a red-to-black or pink-to-white ombré, float one whisper-thin coat of translucent jelly/syrup gel over the blend.', why: 'Optically melts away any sponge texture into a glass-smooth, high-depth salon gradient.' },
+      { id: 19, cat: 'Chrome & 2026–27 Trends', title: 'Spot-Seal Between Mixed Metals', hack: 'For Molten Mixed-Metal jewelry, flash-seal your gold chrome lines with a tiny liner of top coat before piping and burnishing silver.', why: 'Keeps gold and silver chrome powders completely isolated with zero cross-contamination.' },
+      { id: 20, cat: 'Line, French & 3D Art', title: 'Two-Point Pinky & Elbow Anchoring', hack: 'Rest both elbows firmly on your desk and anchor your painting hand’s pinky onto the client’s hand before pulling any fine line.', why: 'Eliminates hand tremor so your 7mm and 15mm liner strokes glide out razor-sharp.' },
+      { id: 21, cat: 'Line, French & 3D Art', title: 'Full-Bristle Exhale Pull for Stripes', hack: 'Load a 15mm long striper brush completely, lay the full bristle length flat onto a smooth cured base, and pull downward on a slow exhale.', why: 'Using the full bristle length acts like a ruler—producing dead-straight 2027 runway stripes.' },
+      { id: 22, cat: 'Line, French & 3D Art', title: '5-Second Flash-Cure After Every Stroke', hack: 'Flash-cure for 5 seconds after each vine branch, French smile, or stripe before moving to the next detail.', why: 'Locks your progress permanently so an accidental bump never ruins 15 minutes of artwork.' },
+      { id: 23, cat: 'Line, French & 3D Art', title: '1 Drop Warm Yellow for ’90s Natural French', hack: 'Mix one tiny dot of warm yellow into stark white gel paint for hyper-realistic ’90s deep French tips.', why: 'Softens chalky white into a chic, natural ivory tone that flatters every skin undertone.' },
+      { id: 24, cat: 'Line, French & 3D Art', title: 'Wait for the 3D Acrylic Clay Stage', hack: 'After placing a dry #4 Kolinsky 3D bead, wait 3–5 seconds until the glossy sheen turns satin/matte before pressing with your brush.', why: 'Pressing too early flattens the bead into a puddle; the clay stage holds crisp sculpted petals and bows.' },
+      { id: 25, cat: 'Line, French & 3D Art', title: 'Alcohol-Dampened Tool for Solid 3D Gel', hack: 'Lightly moisten your silicone carving tool with 99% alcohol when sculpting non-slump Solid Sculpting Gel.', why: 'Prevents sticky gel from clinging to the tool so you can pinch crisp coquette bows and seashells.' },
+      { id: 26, cat: 'Line, French & 3D Art', title: 'Never Top-Coat Over Faceted Crystals', hack: 'Nestle rhinestones into thick Parts/Builder Gel, flash-cure, then trace no-wipe top coat tightly around the base—never over the top.', why: 'Coating over facets rounds off the crystal cuts and kills their diamond-like brilliance.' },
+      { id: 27, cat: 'Line, French & 3D Art', title: 'Cling-Wrap Flat Press for Dried Flowers', hack: 'Press dried flowers or gold foil onto uncured base gel, wrap tightly with a strip of cling wrap for 10 seconds, then flash-cure.', why: 'Flattens stubborn curved stems completely flush so nothing pokes up to get filed off during encapsulation.' },
+      { id: 28, cat: 'Prep, E-File & Studio Flow', title: 'Strictly Dry Prep — Never Soak First', hack: 'Never soak natural nails in water before acrylic or gel; always use dry diamond-flame cuticle prep.', why: 'Water swells the nail plate flat; when it dries and curves back afterward, rigid enhancements separate and lift.' },
+      { id: 29, cat: 'Prep, E-File & Studio Flow', title: 'Flat Bit Angle Stops Rings of Fire', hack: 'Keep your diamond flame and tapered bits completely flat to the nail plate—never tilt the tip downward into the nail.', why: 'Tilting the edge carves painful red grooves ("rings of fire") that thin the plate and cause heat spikes.' },
+      { id: 30, cat: 'Prep, E-File & Studio Flow', title: 'Batch-Work All 5 Fingers Per Tool', hack: 'Complete dry prep on all 10 nails, then dehydrator on all 10, then primer on all 10 before picking up the next bottle.', why: 'Eliminates wasted tool-switching motions and effortlessly trims 20–30 minutes off every full set.' },
+      { id: 31, cat: 'Prep, E-File & Studio Flow', title: '40% Base Rule for Glass Encapsulation', hack: 'Build only 40% of the nail’s final thickness before placing glitter or florals, leaving 60% for crystal-clear capping.', why: 'Guarantees breathtaking glass depth without ever turning the nail chunky or bulky.' },
+      { id: 32, cat: 'Prep, E-File & Studio Flow', title: 'Desk Trophy Frame Momentum', hack: 'Glue your favorite finished practice tip from each week onto a numbered Week 1–12 Display Frame on your desk.', why: 'Seeing Week 1 beside Week 8 gives instant visual proof of your mastery whenever you sit down to create.' }
+    ];
+
+    const WEEKS_16 = [
+      {
+        week: 1, phase: 1, level: 'Lv. 1: The Scientist', xp: 250,
+        title: 'Nail Anatomy, Living Tissue & Clinical Sanitation',
+        trend: 'Clean Prep Showcase & Workstation Flat-Lay',
+        brief: 'Master the 8 living & non-living nail structures, learn exactly when to say NO to unsafe contraindications (Pseudomonas/Greenies, Onychomycosis, Onycholysis, Paronychia), and set up clinical clean vs. soiled workstation zones.',
+        tasks: [
+          'Draw & label all 8 nail structures (Matrix, Lunula, Eponychium, True Cuticle, Plate, Bed/Sidewalls, Hyponychium, Stress Zone) from memory',
+          'Sort starter kit into Single-Use Discard, Clean & Disinfect, and Surface Sanitize zones',
+          'Review all 5 medical contraindications & greenie refusal protocol',
+          'Set up clean vs. soiled workstation layout and photograph your flat-lay'
+        ]
+      },
+      {
+        week: 2, phase: 1, level: 'Lv. 1: The Scientist', xp: 250,
+        title: 'Product Chemistry (EMA/HEMA/UV) & Dry Cuticle Prep',
+        trend: 'K-Beauty "Glass-Skin" Sheer Jelly Polish Finish',
+        brief: 'Understand why EMA monomer is the safe pro standard over illegal MMA, prevent lifelong HEMA acrylate allergies with zero skin contact, verify UV/LED wavelength (365–405nm) over wattage, and practice 5,000–8,000 RPM diamond-flame dry prep.',
+        tasks: [
+          'Verify your UV/LED lamp wavelength (365–405nm) against your gel brand specifications',
+          'Review EMA vs. MMA giveaways & HEMA allergy prevention golden rules',
+          'Complete 10 dry-prep runs on cuticle trainers using a fine (red) diamond flame bit at 5,000–8,000 RPM',
+          'Build a K-Beauty Glass-Skin sheer jelly polish set with zero cuticle flooding'
+        ]
+      },
+      {
+        week: 3, phase: 2, level: 'Lv. 2: The Architect', xp: 300,
+        title: 'Acrylic Liquid-to-Powder Ratios (1.5:1 Mastery)',
+        trend: 'Sheer Milky / Lip-Gloss Acrylic Practice Tips',
+        brief: '90% of acrylic retention comes from bead consistency. Train your brush calibration (1.5 liquid : 1 powder) until 9/10 beads hold a satin pearl dome for 10–15 seconds with zero liquid ring.',
+        tasks: [
+          'Complete Day 1–3 of the 100-Bead Ratio Grid (60 beads) on a laminated sheet',
+          'Complete Day 4–5 of the 100-Bead Ratio Grid (100 total beads) hitting 9/10 perfect domes',
+          'Practice the 2-second towel blot to rescue wet beads instantly',
+          'Create 5 Sheer Milky / Lip-Gloss Acrylic practice tips with glass-smooth surfaces'
+        ]
+      },
+      {
+        week: 4, phase: 2, level: 'Lv. 2: The Architect', xp: 300,
+        title: '3-Bead Zone Method & Pinky-Anchored E-File Control',
+        trend: 'Micro-Art on Nude Acrylic (Single Cuticle Gem & Thread Lines)',
+        brief: 'Master Zone 1 (Free Edge), Zone 2 (Stress Apex), and Zone 3 (1mm Cuticle Flush with 45° downward finger tilt). Anchor your pinky and keep e-file bits flat to eliminate rings of fire.',
+        tasks: [
+          'Complete 15 practice nails using the 3-Bead Zone Method with zero cuticle flooding',
+          'Drill pinky-anchored e-file smoothing (10,000–14,000 RPM tapered barrel) with zero grooves',
+          'Inspect all 15 nails from Side Profile to verify paper-thin cuticle taper',
+          'Finish 5 Nude Acrylic nails with minimalist cuticle gems & thread-thin micro-lines'
+        ]
+      },
+      {
+        week: 5, phase: 2, level: 'Lv. 2: The Architect', xp: 350,
+        title: 'Paper Sculpting Forms, Crisp Square & Tapered Coffin',
+        trend: 'Pinstripe Spider-Gel Editorial Set',
+        brief: 'Paper forms are the true pro standard. Customize every form with curved scissors (smile & ear cuts) so it locks flush with zero gaps, then sculpt razor-crisp Square and Tapered Coffin architecture.',
+        tasks: [
+          'Speed-fit & tailor (smile + ear cuts) 10 paper sculpting forms in under 5 minutes',
+          'Sculpt 5 crisp Square extensions with straight parallel sidewalls & 90° flat free edges',
+          'Sculpt 5 Tapered Coffin/Ballerina extensions with symmetrical inward tapers',
+          'Design a Pinstripe Spider-Gel Editorial Set on your cleanest sculpted tips'
+        ]
+      },
+      {
+        week: 6, phase: 2, level: 'Lv. 2: The Architect', xp: 400,
+        title: 'Almond, Squoval, Stiletto, Rebalance & Safe Removal',
+        trend: 'Glitzy "Jewelry" French (Rhinestone Smile Line)',
+        brief: 'Master tapered Almond, durable Squoval, and dramatic Stiletto shapes with strong Zone 2 apex support. Execute a full rebalance (fill), safe bulk debulk + acetone soak-off, and pass your Phase 2 4-Angle Architecture Audit.',
+        tasks: [
+          'Sculpt 5 balanced Almond & 5 sharp Stiletto nails with strong apex support',
+          'Execute 1 full rebalance (fill) + 1 safe bulk-debulk (15k–25k RPM safety bit) & acetone soak-off',
+          'Complete a 5-shape hand & pass the 4-Angle Architecture Audit (16/20+ in Critique Lab)',
+          'Build a Glitzy Jewelry French set with crystal-encrusted smile lines'
+        ]
+      },
+      {
+        week: 7, phase: 3, level: 'Lv. 3: The Gel Specialist', xp: 350,
+        title: 'BIAB Structured Manicures & Light-Line Perfection',
+        trend: 'Soap Nails & Micro-French BIAB Overlay',
+        brief: 'Structured BIAB manicures command top salon prices. Master the uncured slip-layer, float your structure bead, flip palm-up for 5–10 seconds, and verify an unbroken oval light-line reflection under your lamp.',
+        tasks: [
+          'Execute slip-layer + floating structure bead + palm-up gravity flip on 5 tip stands',
+          'Achieve 5 unbroken oval light-line reflections under overhead light with zero finish filing',
+          'Practice Low-Heat Mode & 3-second entrance flash-curing to prevent heat spikes',
+          'Complete a squeaky-clean Soap Nails & Micro-French BIAB set'
+        ]
+      },
+      {
+        week: 8, phase: 3, level: 'Lv. 3: The Gel Specialist', xp: 350,
+        title: 'Hard Sculpting Gel, Clear Skeletons & C-Curve Pinching',
+        trend: 'Full Liquid-Metal Mirror Chrome & Duochrome Chameleon',
+        brief: 'Hard gel delivers unmatched glass clarity for extensions and encapsulation (file-off only). Build thin clear free-edge skeletons on paper forms, flash-cure, and pinch symmetrical 30% C-curves.',
+        tasks: [
+          'Build 5 crystal-clear Hard Gel free-edge skeletons on paper forms with zero air bubbles',
+          'Flash-cure 10–15s and pinch symmetrical 30% C-curves before full curing',
+          'Sculpt high-viscosity apexes and refine sidewalls with a 180-grit file',
+          'Finish a Full Liquid-Metal Mirror Chrome set over jet-black gel with base-coat edge lock'
+        ]
+      },
+      {
+        week: 9, phase: 3, level: 'Lv. 3: The Gel Specialist', xp: 400,
+        title: 'Soft Gel Extensions (Gel-X), Polygel & System Matching',
+        trend: 'Velvet & Glass-Beam Magnetic Cat-Eye',
+        brief: 'Master bubble-free 45° roll-down Soft Gel (Gel-X) application with seamless acetone cuticle melting, control Polygel slip solution, and match the right system to 4 real client profiles.',
+        tasks: [
+          'Apply 1 full bubble-free Soft Gel (Gel-X) set using the 45° roll-down + acetone cuticle melt',
+          'Practice Polygel/Acrygel sculpting with minimal slip solution so curing stays rock-hard',
+          'Solve the 4-Client System Matchmaker (Nurse, Bride, Festival Student, Hairstylist)',
+          'Create a Velvet & Glass-Beam Magnetic Cat-Eye set using 4-side magnet hovering'
+        ]
+      },
+      {
+        week: 10, phase: 4, level: 'Lv. 4: The Custom Designer', xp: 450,
+        title: '10-Finger Composition, Precision Line Art & 3 French Methods',
+        trend: 'Portfolio Sets #1–#3 (Clean Luxury & ’90s Deep French)',
+        brief: 'Apply the 60–30–10 composition rule, 2-point pinky/elbow anchoring, and 5s flash-curing. Master Hand-Painted, Micro, and Reverse Sculpted French while launching your 12-Set Portfolio.',
+        tasks: [
+          'Drill 2-point anchored fine-line pulls & 3-dot symmetrical French smile lines',
+          'Build & log Portfolio Set #1: Soap Nails + Micro-French BIAB',
+          'Build & log Portfolio Set #2: Amethyst / Champagne Velvet Cat-Eye',
+          'Build & log Portfolio Set #3: ’90s Hyper-Realistic Deep French (Elongated Soft Square)'
+        ]
+      },
+      {
+        week: 11, phase: 4, level: 'Lv. 4: The Custom Designer', xp: 500,
+        title: 'Isolated Chrome, 40%/60% Encapsulation, Aura 2.0 & Prints',
+        trend: 'Portfolio Sets #4–#8 (Vamp Gold Chrome, Bambi Print & Glass)',
+        brief: 'Master matte-barrier isolated chrome (15–30s golden window), thin-base 40%/60% glass encapsulation, blooming gel, layered Aura 2.0 haze, and 2027 viral prints.',
+        tasks: [
+          'Build & log Portfolio Set #4: Vamp Red-to-Black Gradient + Isolated Gold Chrome',
+          'Build & log Portfolio Set #5: Winter 2027 Bambi-Print + Espresso Quiet Luxury',
+          'Build & log Portfolio Set #6: Glass Tips / Cloudy French Encapsulation',
+          'Build & log Portfolio Sets #7 & #8: Aura 2.0 + Frosted Chrome & Tailored Plaid/Runway Stripes'
+        ]
+      },
+      {
+        week: 12, phase: 4, level: 'Lv. 4: The Custom Designer', xp: 600,
+        title: '3D Acrylic, Solid Sculpting Gel, Baccarat Glass & Capstone',
+        trend: 'Portfolio Sets #9–#12 (Baccarat, Molten Metal & Capstone)',
+        brief: 'Sculpt clay-stage 3D acrylic petals with a #4 Kolinsky brush, carve non-slump Solid Sculpting Gel, secure heavy charms with Parts Gel, and unveil your flagship 10-finger 2027 Designer Capstone.',
+        tasks: [
+          'Build & log Portfolio Set #9: Ribbed-Glass "Baccarat" Nails over Burgundy Velvet Cat-Eye',
+          'Build & log Portfolio Set #10: Molten Mixed-Metal Nail Jewelry (Gold + Silver 3D Swirls)',
+          'Build & log Portfolio Set #11: 3D Sculpted Coquette Bows / Bridal Acrylic Florals',
+          'Build & log Portfolio Set #12: Flagship 10-Finger 2027 Designer Capstone (3+ techniques combined)'
+        ]
+      },
+      {
+        week: 13, phase: 5, level: 'Lv. 5: The Brand Owner', xp: 400,
+        title: 'Speed Benchmarks, Live Model Trials & Macro Photography',
+        trend: 'Live-Hand Daylight Portfolio Photography',
+        brief: 'Transition from practice stands to live hands. Batch-work steps to bring full sets under 2 hours without rushing prep, track 2-week retention, and shoot crisp macro cuticle photography.',
+        tasks: [
+          'Complete 5 timed volunteer/discounted model sets aiming under 2 hrs 15 min',
+          'Conduct 2-week retention check-ins on all 5 models to diagnose any wear patterns',
+          'Set up consistent 5000K–6000K daylight macro photo backdrop & clean-hand oil routine',
+          'Capture crisp 4-angle portfolio photos of all 5 live sets'
+        ]
+      },
+      {
+        week: 14, phase: 5, level: 'Lv. 5: The Brand Owner', xp: 400,
+        title: 'Alberta (AHS) & City of Edmonton Compliance + Brand Identity',
+        trend: 'Brand Identity & 4 Content Pillars Batch Film',
+        brief: 'Navigate Alberta Health Services Personal Services Notification, dedicated sink & DIN disinfectant SOPs, and City of Edmonton Home-Based Business Licence / Development Permit requirements.',
+        tasks: [
+          'Submit Personal Services Notification to Alberta Health Services (AHS)',
+          'Confirm dedicated reprocessing sink / written cleaning SOPs & DIN-approved disinfectants',
+          'Verify lease/condo approval & apply for City of Edmonton Development Permit + Business Licence',
+          'Lock in brand name, Instagram/TikTok handle, and batch-film 4 Content Pillar clips'
+        ]
+      },
+      {
+        week: 15, phase: 5, level: 'Lv. 5: The Brand Owner', xp: 400,
+        title: 'CAD Pricing, Legal Protection, Insurance & Client Forms',
+        trend: 'Luxury CAD Pricing Card & Aftercare Graphics',
+        brief: 'Register your Alberta trade name, separate business banking, secure Commercial General + Professional Liability insurance, and publish a transparent CAD Tier 1–3 Art Menu.',
+        tasks: [
+          'Register sole proprietorship trade name via Alberta Registry Agent & open business bank account',
+          'Secure Commercial General Liability + Professional Liability insurance for nail techs',
+          'Finalize your CAD Service Menu & Tier 1–3 Art Pricing using the Studio CEO Calculator',
+          'Prepare Client Intake, Allergy Consent & Written Aftercare Cards'
+        ]
+      },
+      {
+        week: 16, phase: 5, level: 'Lv. 5: The Brand Owner', xp: 500,
+        title: 'Booking Engine, Policies & Grand Opening Launch Sprint',
+        trend: 'Grand Opening Launch Reels (Prep ASMR, Chrome Reveal, Sanitation)',
+        brief: 'Protect your time with $20–$30 CAD deposits and 24–48h cancellation policies, launch your Founding Client opening promo, and book your first 10 paying clients!',
+        tasks: [
+          'Configure booking app (Square / Fresha / GlossGenius) with $25 CAD deposit & 24–48h policy',
+          'Publish Foreign Work removal policy & 5–7 day structural repair guarantee',
+          'Post 3 Launch Reels (Cuticle Prep ASMR, Chrome Reveal, Sanitation Trust Clip)',
+          'Run Founding Client launch promo & book your first 10 paying clients!'
+        ]
+      }
+    ];
+
+    const REFERENCE_TABLES = {
+      anatomy: {
+        headers: ['Structure', 'Function & Location', 'Master Tech Safety Rule'],
+        rows: [
+          ['Nail Matrix', 'Living tissue under proximal fold producing keratin nail cells.', 'NEVER apply heavy pressure or trauma; causes permanent ridges/deformities.'],
+          ['Lunula', 'Visible white half-moon at base; softest, newest nail plate.', 'Use ultra-light filing pressure near the base to avoid thinning or bruising.'],
+          ['Proximal Fold & Eponychium', 'Living skin framing nail base that seals out bacteria/fungi.', 'NEVER cut living eponychium. Gently push back & remove dead exfoliated skin only.'],
+          ['True Cuticle', 'Thin layer of dead, colorless skin stuck to the nail plate.', 'MUST be 100% removed during dry prep; any residue guarantees lifting.'],
+          ['Nail Plate', 'Compacted keratin layers resting on the nail bed.', 'Never over-file! Gentle 180–240 grit shine removal only.'],
+          ['Nail Bed & Sidewalls', 'Living vascular tissue under plate & lateral skin grooves.', 'Never file into sidewalls or over-thin plate (causes painful rings of fire).'],
+          ['Hyponychium', 'Living skin seal under the free edge blocking pathogens.', 'Never dig sharply underneath with metal tools or files; invites infection.'],
+          ['Stress Area (Apex Zone)', 'Point where natural nail separates from nail bed at free edge.', 'Must be reinforced with a balanced Apex so impacts do not snap the bed.']
+        ]
+      },
+      efile: {
+        headers: ['Bit Type', 'Grit Color', 'Ideal RPM', 'Exact Salon Job'],
+        rows: [
+          ['Diamond Flame / Tear-Drop', 'Fine (Red)', '5,000–9,000 RPM', 'Dry cuticle micro-exfoliation & lifting dead tissue along sidewalls.'],
+          ['Diamond Ball / Sphere', 'Fine (Red)', '5,000–8,000 RPM', 'Buffing dry calloused skin on proximal fold (keep off nail plate!).'],
+          ['Carbide / Ceramic Safety Bit', 'Medium (Blue) / Coarse (Green)', '15,000–25,000 RPM', 'Debulking acrylic/hard gel for fills or removal (rounded tip protects skin).'],
+          ['Tapered Barrel / Under-Nail', 'Fine (Red)', '10,000–14,000 RPM', 'Sealing cuticle margin flush, smoothing surface, cleaning under free edge.'],
+          ['Sanding Band (180/240)', 'Single-Use', '3,000–5,000 RPM', 'Gentle natural nail shine removal (180) or surface smoothing (240).']
+        ],
+        note: 'E-File Golden Rules: Always anchor your pinky finger. Keep the bit flat to the nail surface (never tilt edge down). Never linger in one spot longer than 1–2 seconds.'
+      },
+      diagnostics: {
+        headers: ['Issue', 'Root Cause', 'Exact Technical Fix'],
+        rows: [
+          ['Cuticle Lifting', 'Dead cuticle left on plate; product touched skin; bead too wet/thick.', 'Upgrade diamond-bit dry prep; leave 1mm margin; press Zone 3 paper-thin.'],
+          ['Sidewall Lifting', 'Flooded lateral grooves; tip too small; under-prepped corners.', 'Pull back lateral folds during prep & application; tuck brush cleanly.'],
+          ['Free-Edge Separation', 'Natural nail peeling underneath; uncapped edge; wet prep.', 'Gently remove peeling layers; cap free edge; strictly dry prep.'],
+          ['Center Cracking', 'Flat nail missing apex; over-filed lower arch sidewalls.', 'Build a true Zone 2 apex; keep lower arch straight out from natural sidewall.'],
+          ['Air Bubbles / Cloudiness', 'Whipping acrylic back-and-forth; contaminated brush; too dry.', 'Press & pat instead of brushing; wipe brush clean; calibrate 1.5:1 ratio.'],
+          ['Gel Polish Wrinkling', 'Dark pigment applied too thickly (blocks UV photons).', 'Apply 2–3 whisper-thin coats and full-cure every layer.'],
+          ['Severe Heat Spikes', 'Thick builder gel curing too fast on thin/sensitive plate.', 'Build in 2 thinner layers, use Low-Heat Mode, or 3s entrance flash-cure.']
+        ]
+      },
+      systems: {
+        headers: ['System', 'Strength & Removal', 'Ideal Client', 'Key Watch-Out'],
+        rows: [
+          ['Acrylic (EMA)', 'Very strong, rigid. File bulk + acetone soak.', 'Long/XL extensions, heavy-handed clients, cold dry climates.', 'Strong odor; demands strict 1.5:1 ratio mastery.'],
+          ['Hard Sculpting Gel', 'Very strong, glass-clear. FILE-OFF ONLY.', 'Medium–long sculpted sets, glass encapsulation, odor-sensitive.', 'Build true apex; watch for exothermic heat spikes.'],
+          ['BIAB (Builder-in-Bottle)', 'Medium-strong, flexible. Soak-off or rebalance.', 'Short–medium natural overlays, nail growers, Soap Nails.', 'Not for XL lengths; still needs a micro-apex!'],
+          ['Soft Gel (Gel-X)', 'Pre-molded full-cover tips. Acetone soak-off.', 'Instant flawless shape & length; intricate hand-painted art.', 'Zero air bubbles allowed during 45° roll-down!'],
+          ['Polygel / Acrygel', 'Hybrid putty, light & durable. File-off (most).', 'Dual-forms, controlled sculpting with zero rush.', 'Never over-saturate brush with slip solution.']
+        ]
+      },
+      sanitation: {
+        headers: ['Protocol / Red Flag', 'Clinical Standard / Action'],
+        rows: [
+          ['Step 1: Clean (Metal Tools & Bits)', 'Scrub with warm water & detergent (or ultrasonic cleaner), rinse, and DRY COMPLETELY so water does not dilute disinfectant.'],
+          ['Step 2: Disinfect / Sterilize', 'Fully immerse in Health Canada DIN-approved intermediate/high-level disinfectant for exact label contact time using a timer.'],
+          ['Step 3: Rinse, Dry & Store', 'Rinse if required by label, air-dry completely, store in clean closed labeled container. Discard all porous files/bands after 1 client.'],
+          ['Pseudomonas ("Greenies")', 'Bacterial stain from trapped moisture. Remove safely, discard porous files, disinfect steel, leave bare to dry, refer if inflamed. NEVER cover!'],
+          ['Onychomycosis (Fungus) / Paronychia', 'Thick crumbly yellow nail or red swollen pus-filled fold. Immediate polite refusal & refer to physician.'],
+          ['Onycholysis / Open Cuts / Warts', 'Plate lifting from bed or broken skin. Never apply chemical monomers or gels over open trauma or unexplained separation.']
+        ]
+      }
+    };
+
+    const TREND_LABS_7 = [
+      {
+        id: 'lab-vamp', title: '1. Vamp Red-to-Black Gradient + Isolated Champagne-Gold Chrome',
+        time: 45, xp: 150, badge: 'Signature Portfolio Set #4',
+        skills: 'Crisp 90° Square, Dark Pigment Control, Sponge Ombré, Isolated 3D Chrome',
+        hack: 'Float one whisper-thin coat of translucent red jelly/syrup gel over the finished ombré (leaving the very tip deep black) to melt the fade into a glass-like vampiric glow.',
+        steps: [
+          'Prep & Crisp Square Canvas (5m): File sidewalls straight and parallel with a flat 90° tip and sharp corners; cure a thin base layer.',
+          'Dark Red-to-Black Ombré (12m): Paint 1–2 ultra-thin coats of deep oxblood/burgundy and full-cure. Apply a thin jet-black strip at the tip, feather upward with an ombré brush or sponge, flash-cure 10s, and repeat. Glaze with thin red jelly gel and full-cure.',
+          'Matte Barrier (3m): Apply Matte Top Coat over all nails getting gold art, full-cure 60s, and scrub thoroughly with 99% isopropyl alcohol.',
+          'Paint Raised Vines & Heart Outline (12m): With a 7mm liner and thick no-wipe 3D gel, pull flowing vines + micro-leaf dots (flash-cure 5s per branch) and pipe a raised symmetrical heart outline on the accent nail.',
+          'Golden Chrome Window (5m): Cure raised gel 15–30s (your lamp’s sweet spot), burnish champagne-gold mirror chrome briskly, and dust away every loose speck.',
+          'Fill Heart & Double-Seal (5m): Dot glossy crimson jelly gel inside the gold heart and flash-cure. Seal entire nail with thin Base Coat (prevents edge chipping), cure, then High-Gloss No-Wipe Top Coat.'
+        ]
+      },
+      {
+        id: 'lab-baccarat', title: '2. Ribbed-Glass "Baccarat" Nails over Velvet Cat-Eye',
+        time: 40, xp: 150, badge: '2026–2027 Viral Crystal',
+        skills: '4-Side Magnet Control, High-Viscosity Clear Piping, Parallel Line Pacing',
+        hack: 'CRITICAL: Pipe ribs #1, #3, and #5 first and flash-cure 10s, then pipe #2 and #4 in between—and SKIP final top coat so the crystal ridges stay razor-sharp!',
+        steps: [
+          'Base & Velvet Glow: Prep soft-square or almond nail, apply 1 ultra-thin coat of black-cherry, burgundy, or charcoal gel, full-cure. Float matching cat-eye gel, hover cylindrical magnet around all 4 sides until velvet blooms, flash-cure 10s.',
+          'Smooth Glass Canvas: Seal with thin high-gloss no-wipe top coat and full-cure 60s.',
+          'Pipe Crystal Ribs #1, #3 & #5: Load an 11–15mm liner with thick no-wipe clear 3D builder gel. Anchor pinky & elbows, pull straight vertical ribs #1, #3, #5 from cuticle to tip, and flash-cure 10s.',
+          'Pipe Alternating Ribs #2 & #4: Pull vertical ribs #2 and #4 cleanly in the gaps between the cured ribs and full-cure 60s.',
+          'Finish Raw Crystal: Do NOT apply top coat over the finished no-wipe 3D ribs—top coat fills the valleys and erases the Baccarat crystal texture.'
+        ]
+      },
+      {
+        id: 'lab-aura', title: '3. Next-Gen Velvet Cat-Eye & Aura 2.0 (Layered Haze)',
+        time: 35, xp: 125, badge: '2027 Amethyst & Haze',
+        skills: 'Multi-Ring Pigment Blending, Magnet Repulsion, Bulk-Free Jelly Layering',
+        hack: 'Pat a wide 60% outer halo of lighter lilac/blush first, then a tighter center ring of deep berry/wine so the aura melts seamlessly with zero harsh circles.',
+        steps: [
+          'Choose Your Base: Cure a sheer neutral, milky, or deep plum base. For Aura 2.0, apply Matte Top Coat (60s) and wipe clean with 99% alcohol.',
+          'Build Layered Haze: With a dense fluffy sponge brush, pat a soft outer halo of lighter pigment across 60% of the center, then pat a tighter rich center shade inside.',
+          'Optional Velvet Hybrid: Float sheer magnetic cat-eye gel over the aura haze, push shimmer outward along the perimeter with your magnet to frame the glow, and flash-cure 10s.',
+          'Seal Without Shifting: Float a thin layer of clear base gel to lock powder pigment, cure, and finish with glass-gloss top coat.'
+        ]
+      },
+      {
+        id: 'lab-molten', title: '4. Molten Mixed-Metal "Nail Jewelry" & Frosted Icy Chrome',
+        time: 40, xp: 150, badge: 'Liquid Jewelry Trend',
+        skills: 'Isolated Chrome Timing, Organic 3D Sculpting, Mixed-Metal Isolation',
+        hack: 'Spot-seal your finished gold chrome lines with a tiny liner of top coat before piping silver drips so the two metallic powders never contaminate each other.',
+        steps: [
+          'Matte Canvas: Cure espresso, black-cherry, or milky base, seal with Matte Top Coat (60s), and scrub thoroughly with 99% alcohol.',
+          'Pipe Sculpted Metal #1: With a 7mm liner & thick no-wipe 3D gel, pipe organic melted borders or open rings. Cure 15–30s, burnish gold chrome tightly, and dust clean.',
+          'Spot-Seal & Pipe Metal #2: Trace top coat ONLY over the gold lines (cure 30s) or apply a thin matte veil. Pipe interlocking silver/bronze drips, cure 15–30s, burnish second metal, dust clean.',
+          'Double-Seal (or Frosted Alternate): Lock with Base Coat + Glossy Top Coat. For 2027 Frosted Chrome alternate, cure pale icy blue/lavender, top coat 30s, burnish sheer pearl chrome, base + top coat.'
+        ]
+      },
+      {
+        id: 'lab-bambi', title: '5. Winter 2027 "Bambi-Print" & Tailored Textile / Runway Stripes',
+        time: 40, xp: 150, badge: 'Breakout 2027 Print',
+        skills: 'Asymmetric Micro-Dotting, Blooming Gel, Full-Bristle Striper Tension',
+        hack: 'Never line Bambi spots up in rigid rows—cluster slightly larger oblong teardrops toward the center and tinier dots near the edges for an organic couture look.',
+        steps: [
+          'Bambi Base: Cure warm sheer milky-pink BIAB. Paint an organic diagonal half-nail or French tip in warm caramel/fawn brown (softly sponge dark cocoa on outer edges for fur depth); cure.',
+          'Asymmetric Fawn Spots: Optional whisper-thin uncured blooming gel. Using a tiny dotting tool & creamy ivory gel paint, cluster irregular oblong teardrop/oval dots; flash-cure every 4–5 dots, then gloss or matte.',
+          '2027 Runway Stripes: Over a dead-smooth cured base, load a 15mm striper brush, anchor pinky + elbows, lay full bristle flat, and pull downward in one breath; flash-cure 5s after EVERY line.',
+          'Preppy Plaid/Tweed: Cross horizontal lines using sheer jelly color (1 drop color + 1 drop top coat) so overlapping intersections darken like woven fabric.'
+        ]
+      },
+      {
+        id: 'lab-90s', title: '6. Hyper-Realistic ’90s Deep French, Cloudy French & Glass Tips',
+        time: 45, xp: 175, badge: 'Y2K Editorial Comeback',
+        skills: 'Elongated Soft-Square Sculpting, Deep-V Smile Symmetry, Clear Hard-Gel Clarity',
+        hack: 'Add one tiny dot of warm yellow into stark white gel paint for an ultra-chic, natural ’90s ivory French instead of harsh chalk-white.',
+        steps: [
+          'Sculpt Elongated Soft Square: Fit paper form straight out with zero droop. Build crisp straight-sidewall square with 90° tip, then lightly soften corners in 2–3 passes of a 180-grit file.',
+          'Hyper-Realistic Deep French: Cure sheer warm pink/peach cover base. Mark 3 guide dots with noticeably higher sidewall points, sweep an exaggerated deep smile in soft natural ivory, refine with alcohol-dampened oval brush, flash-cure.',
+          'Glass Tip Variation: Sculpt free edge in crystal-clear hard gel or acrylic with zero air bubbles, file glass-smooth, and gloss top-coat BOTH top and underside of the tip.',
+          'Cloudy French Variation: Tap sheer milky white gently upward from the free edge with a sponge so the smile dissolves into a soft fog.'
+        ]
+      },
+      {
+        id: 'lab-soap', title: '7. "Soap Nails" & Moody Quiet Luxury BIAB',
+        time: 35, xp: 125, badge: '#1 Daily Salon Moneymaker',
+        skills: 'Airbrushed Dry Prep, Palm-Up Light-Line BIAB, Wrinkle-Free Dark Gloss',
+        hack: 'Tuck a 7mm detail liner loaded with espresso or black-cherry gel cleanly along the cuticle margin for a crisp 3-week grow-out illusion.',
+        steps: [
+          'Skin-First Dry Prep: Execute meticulous diamond-flame dry prep (5,000–8,000 RPM) so cuticles look airbrushed without cutting living tissue.',
+          'Flawless Light-Line BIAB: Float slip-layer + structure bead of milky-pink (Soap Nails) or tinted berry/espresso BIAB, flip palm-up 5–10s, verify unbroken oval light-line, full-cure.',
+          'Wrinkle-Free Dark Gloss: For moody black-cherry, espresso, or sage, paint 2–3 whisper-thin coats, tucking cuticle edges with a 7mm liner and full-curing each coat.',
+          'Quiet-Control Accent: Finish with non-yellowing glass top coat; optionally add ONE hyper-precise accent (single gold micro-bead or micro-French edge).'
+        ]
+      }
+    ];
+
+    const PORTFOLIO_12 = [
+      { id: 1, tier: 'Tier 1 • Week 10', title: 'Set #1: Soap Nails + Micro-French BIAB', desc: 'Squeaky-clean milky pink structured BIAB with razor-thin micro-French edge.' },
+      { id: 2, tier: 'Tier 1 • Week 10', title: 'Set #2: Amethyst / Champagne Velvet Cat-Eye', desc: 'Diffused 4-side magnet velvet glow on soft almond nails.' },
+      { id: 3, tier: 'Tier 1 • Week 10', title: 'Set #3: ’90s Hyper-Realistic Deep French', desc: 'Elongated soft-square with deep natural ivory smile lines.' },
+      { id: 4, tier: 'Tier 2 • Week 11', title: 'Set #4: Vamp Red-to-Black + Isolated Gold Chrome', desc: 'Signature crisp square oxblood-to-black ombré with raised champagne-gold vines & heart.' },
+      { id: 5, tier: 'Tier 2 • Week 11', title: 'Set #5: Winter 2027 Bambi-Print + Espresso Luxury', desc: 'Woodland fawn-spotted accents paired with hyper-glossy espresso quiet luxury.' },
+      { id: 6, tier: 'Tier 2 • Week 11', title: 'Set #6: Glass Tips / Cloudy French Encapsulation', desc: 'Crystal-clear sculpted glass free edges or diffused foggy French.' },
+      { id: 7, tier: 'Tier 2 • Week 11', title: 'Set #7: Aura 2.0 Layered Haze + Frosted Icy Chrome', desc: 'Multi-ring dreamy aura center glazed with cold pearl/aurora frosted sheen.' },
+      { id: 8, tier: 'Tier 2 • Week 11', title: 'Set #8: Tailored Plaid/Tweed & Runway Stripes', desc: 'Crisp 15mm striper color-blocked lines & translucent jelly woven plaid.' },
+      { id: 9, tier: 'Tier 3 • Week 12', title: 'Set #9: Ribbed-Glass "Baccarat" over Velvet Cat-Eye', desc: 'Vertical 3D fluted clear crystal ribs over deep burgundy velvet shimmer.' },
+      { id: 10, tier: 'Tier 3 • Week 12', title: 'Set #10: Molten Mixed-Metal Nail Jewelry', desc: 'Interlocking sculpted 3D gold & silver liquid-metal drips and open rings.' },
+      { id: 11, tier: 'Tier 3 • Week 12', title: 'Set #11: 3D Sculpted Coquette Bows / Bridal Florals', desc: 'Non-slump Solid Sculpting Gel bows or #4 Kolinsky clay-stage 3D acrylic petals.' },
+      { id: 12, tier: 'Tier 3 • Week 12', title: 'Set #12: Flagship 10-Finger 2027 Designer Capstone', desc: 'Original cohesive 10-finger signature concept combining 3+ advanced techniques.' }
+    ];
+
+    const CRITIQUE_CRITERIA_10 = [
+      { id: 'cuticle', group: 'Structure', name: 'Cuticle Flushness', fix: 'Angle finger downward 45° for Zone 3, leave a 1mm hairline gap, and taper paper-thin so hair never catches.' },
+      { id: 'sidewall', group: 'Structure', name: 'Sidewall Cleanliness', fix: 'Pull lateral skin folds back firmly during dry prep & application; swipe flooded grooves with 99% alcohol before curing.' },
+      { id: 'apex', group: 'Structure', name: 'Apex Placement & Height', fix: 'Position the highest arch over Zone 2 (stress area). For BIAB, flip palm-up for 8 seconds before curing.' },
+      { id: 'lowerArch', group: 'Structure', name: 'Lower Arch Integrity', fix: 'Hold your 180-grit file straight out from the natural sidewall—never notch upward or let the tip droop.' },
+      { id: 'cCurve', group: 'Structure', name: 'C-Curve Symmetry', fix: 'Check down-the-barrel view; keep free edge credit-card thin with an even 20–30% arch.' },
+      { id: 'shape', group: 'Finish & Control', name: 'Shape & Length Consistency', fix: 'Compare sister fingers (index-to-ring, thumb-to-thumb) side-by-side from client view before top coating.' },
+      { id: 'lightLine', group: 'Finish & Control', name: 'Surface Smoothness / Light Line', fix: 'Tilt under your overhead desk lamp before curing and glide a 7mm liner over any wavy reflection.' },
+      { id: 'art', group: 'Finish & Control', name: 'Art Precision & Composition', fix: 'Anchor pinky + elbows, use highly pigmented art gel, and flash-cure 5 seconds after every completed stroke.' },
+      { id: 'sanitation', group: 'Finish & Control', name: 'Sanitation & Workspace Discipline', fix: 'Keep clean vs. soiled zones separated, wipe dust continuously, and never double-dip brushes.' },
+      { id: 'pacing', group: 'Finish & Control', name: 'Pacing & Timer Control', fix: 'Batch-work all 5 fingers per tool and run the Focus & Flow sprint timer to eliminate wasted motions.' }
+    ];
+
+    const FLASHCARDS_16 = [
+      { id: 1, phase: 'Phase 1', q: 'What is the difference between the Eponychium and True Cuticle?', a: 'Eponychium is living skin framing the nail base that seals out bacteria (NEVER cut it). True Cuticle is dead, colorless skin stuck to the plate that MUST be 100% removed to prevent lifting.' },
+      { id: 2, phase: 'Phase 1', q: 'What is a "greenie" (Pseudomonas) and your exact 4-step action?', a: 'A bacterial infection from moisture trapped under lifted product. Action: (1) Remove safely, (2) Discard porous files & disinfect steel, (3) Leave nail bare to dry out, (4) Refer to doctor if inflamed. Never cover it!' },
+      { id: 3, phase: 'Phase 1', q: 'Why is EMA monomer the safe pro standard over illegal MMA?', a: 'EMA has larger molecules (less skin penetration), flexes to break cleanly without tearing the nail bed, and soaks off in acetone in 20–30 min. MMA is rock-hard, causes severe allergies, and rips natural nails on impact.' },
+      { id: 4, phase: 'Phase 1', q: 'Why does UV wavelength (nm) matter more than lamp wattage?', a: 'Wattage only measures power draw. Photoinitiators require specific UV wavelengths (365–405nm) and irradiance; mismatched lamps leave gel under-cured underneath, leaching HEMA allergens.' },
+      { id: 5, phase: 'Phase 2', q: 'What is the standard acrylic liquid-to-powder ratio and 15-second dome test?', a: 'Approximately 1.5 parts liquid monomer to 1 part powder. A perfect medium bead has a satin pearl finish, holds a gentle dome, and self-levels slowly over 10–15 seconds with no liquid ring.' },
+      { id: 6, phase: 'Phase 2', q: 'What causes a painful "ring of fire" on the natural nail plate?', a: 'Tilting an e-file bit edge downward or using excessive pressure/slow speed near the cuticle, carving a red groove into the nail plate.' },
+      { id: 7, phase: 'Phase 2', q: 'Why should you NEVER soak natural nails in water before acrylic or gel?', a: 'Natural nails absorb water and expand flat; when they dry and curve back after application, the rigid enhancement separates and lifts.' },
+      { id: 8, phase: 'Phase 3', q: 'What is the difference between Hard Gel and Soft Gel (BIAB/Gel-X)?', a: 'Hard gel has a tightly cross-linked structure that CANNOT soak off in acetone (file-off only), ideal for long sculpted extensions. Soft gel is more flexible and soaks off in acetone.' },
+      { id: 9, phase: 'Phase 3', q: 'How do you prevent a client from feeling a burning heat spike when curing builder gel?', a: 'Apply thinner layers, use the lamp’s Low-Heat Mode, or flash-cure 3 seconds at the lamp entrance before full insertion.' },
+      { id: 10, phase: 'Phase 3', q: 'What is the "Gravity Flip" + "Light-Line Test" in BIAB?', a: 'After floating the structure bead, flip the hand palm-up for 5–10 seconds so gravity forms a balanced apex, then inspect under overhead light for an unbroken oval light-line reflection.' },
+      { id: 11, phase: 'Phase 4', q: 'Why do you apply Matte Top Coat + 99% alcohol before Isolated Chrome?', a: 'Chrome powder cannot grip a clean matte surface—it only adheres to the semi-cured (15–30s) glossy no-wipe 3D gel lines you paint on top.' },
+      { id: 12, phase: 'Phase 4', q: 'What is the 40% / 60% rule for glass-depth encapsulation?', a: 'Build only 40% of the final nail thickness before placing florals/glitter, leaving 60% room for crystal-clear capping and your structural apex so the nail never turns chunky.' },
+      { id: 13, phase: 'Phase 4', q: 'What is the critical curing trick for Baccarat Ribbed-Glass 3D nails?', a: 'Pipe ribs #1, #3, and #5 first and flash-cure 10s, then pipe #2 and #4 in between—and skip final top coat so the crisp crystal valleys do not fill in.' },
+      { id: 14, phase: 'Phase 4', q: 'How do you secure heavy charms without dulling faceted crystals?', a: 'Nestle the charm into a cushion bead of thick Rhinestone/Parts Builder Gel, flash-cure, then trace top coat tightly AROUND the base—never over the crystal facets.' },
+      { id: 15, phase: 'Phase 5', q: 'In Alberta, what must you do with AHS before taking paying clients at home?', a: 'Submit a Personal Services Notification to Alberta Health Services Environmental Public Health and meet Personal Services Standards (dedicated sink/SOPs, DIN disinfectants, non-porous surfaces).' },
+      { id: 16, phase: 'Phase 5', q: 'At what revenue threshold must a Canadian nail business register for GST?', a: 'When taxable revenue exceeds the CRA small-supplier threshold of $30,000 CAD over four consecutive calendar quarters.' }
+    ];
+
+    const QUIZ_16 = [
+      { q: 'Which anatomical structure is dead skin stuck to the nail plate that MUST be 100% removed?', opts: ['Eponychium', 'True Cuticle', 'Hyponychium', 'Lunula'], ans: 1, exp: 'True cuticle is non-living tissue on the plate that causes lifting if left behind; the eponychium is living tissue and must never be cut.' },
+      { q: 'A client arrives with a pale green stain under a lifted acrylic nail. What is your FIRST rule?', opts: ['Buff it off and cover with dark gel', 'Remove safely, leave bare to dry, discard porous files', 'Soak in warm soapy water for 20 minutes', 'Apply acid primer directly on the stain'], ans: 1, exp: 'That is Pseudomonas ("greenie"). Remove enhancement safely, discard porous files, disinfect steel tools, and leave bare to dry.' },
+      { q: 'Why can a cheap high-wattage lamp still under-cure gel and trigger a HEMA allergy?', opts: ['Too much heat melts the gel', 'Wattage measures electricity, not UV wavelength (nm) or irradiance', 'It cures too fast on the bottom', 'LED lamps cannot cure HEMA'], ans: 1, exp: 'Photoinitiators react to specific UV wavelengths (365–405nm) and irradiance—not raw wattage.' },
+      { q: 'What is the ideal RPM range for a fine (red) diamond flame bit during dry cuticle prep?', opts: ['1,000–2,000 RPM', '5,000–9,000 RPM', '20,000–25,000 RPM', '35,000 RPM'], ans: 1, exp: 'Fine diamond flame bits work safely and cleanly at 5,000–9,000 RPM held flat against the plate.' },
+      { q: 'What does a perfect 1.5:1 medium acrylic sculpting bead do during the 10–15 second dome test?', opts: ['Flattens in 3 seconds with a liquid ring', 'Stays powdery and crumbly', 'Holds a satin pearl dome and self-levels smoothly with no liquid ring', 'Hardens rock-solid in 2 seconds'], ans: 2, exp: 'A balanced 1.5:1 bead looks satin pearl, holds a gentle dome, and self-levels smoothly over 10–15 seconds.' },
+      { q: 'Which direction should the client’s finger point when placing Zone 3 acrylic near the cuticle?', opts: ['Straight up toward the ceiling', 'Downward at a 45° angle', 'Tilted sideways', 'Flat horizontal'], ans: 1, exp: 'A 45° downward tilt lets gravity pull acrylic toward the apex rather than backward into living skin.' },
+      { q: 'Which enhancement system is FILE-OFF ONLY and cannot dissolve in acetone?', opts: ['Soft Gel (Gel-X)', 'BIAB', 'Hard Sculpting Gel', 'EMA Acrylic'], ans: 2, exp: 'Hard sculpting gel has a tightly cross-linked polymer structure that does not dissolve in acetone.' },
+      { q: 'How do you prevent dark black or oxblood red gel polish from wrinkling in the lamp?', opts: ['Apply one thick coat and cure 120s', 'Apply 2–3 whisper-thin coats and full-cure each', 'Wipe with alcohol before curing', 'Mix with acetone'], ans: 1, exp: 'Heavy dark pigments block UV light; whisper-thin layers allow photons to cure all the way through.' },
+      { q: 'In Soft Gel (Gel-X) application, what prevents air bubbles from getting trapped?', opts: ['Pressing straight down from the top', '45° roll-down from cuticle toward free edge', 'Using water as slip solution', 'Curing before pressing'], ans: 1, exp: 'Seating at 45° and slowly rolling downward pushes air cleanly out the front.' },
+      { q: 'Why do you scrub cured Matte Top Coat with 99% alcohol before Isolated Chrome?', opts: ['To make the matte shiny', 'So stray chrome powder will not stick to the background', 'To soften the base color', 'To speed up acrylic drying'], ans: 1, exp: 'Clean matte surfaces repel chrome powder so mirror pigment only grips your raised glossy 3D lines.' },
+      { q: 'What prevents mirror chrome from chipping off the free edge after a few days?', opts: ['Skipping top coat', 'Applying a thin layer of Base Coat before High-Gloss Top Coat', 'Buffing the chrome with a 100-grit file', 'Curing for 5 seconds only'], ans: 1, exp: 'Base coat acts as double-sided tape between slippery chrome and your glossy top coat.' },
+      { q: 'When piping 3D Baccarat crystal ribs, why do you pipe ribs #1, #3, and #5 first?', opts: ['It uses less gel', 'Flash-curing alternating ribs prevents adjacent ridges from bleeding together', 'To make the nail thicker', 'So you can top-coat between ribs'], ans: 1, exp: 'Alternating flash-cures lock crisp vertical ridges in place before filling #2 and #4.' },
+      { q: 'What is the maximum base thickness before placing encapsulation florals or glitter?', opts: ['10% of final thickness', '40% of final thickness', '75% of final thickness', '90% of final thickness'], ans: 1, exp: 'Building only 40% first leaves 60% room for crystal-clear capping and a balanced apex without bulk.' },
+      { q: 'When sculpting 3D acrylic petals with a #4 Kolinsky brush, when do you press the bead?', opts: ['Immediately while wet and glossy', 'After 3–5 seconds when sheen turns satin/matte (clay stage)', 'After 2 minutes when rock hard', 'Before dipping in monomer'], ans: 1, exp: 'The clay stage lets you press crisp petals without the bead collapsing into a puddle.' },
+      { q: 'Why must metal tools be completely DRY before entering a DIN disinfectant bath?', opts: ['Wet tools rust instantly', 'Water dilutes the disinfectant below effective strength', 'Dry tools look shinier', 'It saves 10 seconds'], ans: 1, exp: 'Water left on tools dilutes the disinfectant concentration, compromising clinical sanitation.' },
+      { q: 'In Edmonton, what municipal approvals are typically required for a home-based nail studio?', opts: ['None at all', 'Development Permit + Municipal Business Licence (plus lease/condo check)', 'Only a social media page', 'A federal trademark'], ans: 1, exp: 'Home-based studios in Edmonton typically require a Development Permit (zoning) and a Municipal Business Licence, alongside AHS notification.' }
+    ];
+
+    const CEO_CHECKLIST_12 = [
+      'Submit Personal Services Notification to Alberta Health Services (AHS)',
+      'Confirm dedicated reprocessing/handwashing sink or AHS-approved written SOPs',
+      'Stock Health Canada DIN-approved intermediate/high-level disinfectants & timer',
+      'Verify residential lease or condo bylaw written approval for client visits',
+      'Apply for City of Edmonton Development Permit & Home-Based Business Licence',
+      'Register sole proprietorship trade name via Alberta Registry Agent',
+      'Open a dedicated Business Bank Account (100% separate from personal)',
+      'Secure Commercial General Liability + Professional Liability Insurance',
+      'Set up expense/revenue tracking & CRA $30,000 CAD GST threshold monitor',
+      'Configure booking app (Square/Fresha/GlossGenius) with $25 CAD deposit & 24–48h policy',
+      'Prepare Client Intake, Medical Contraindications & Allergy Consent Form',
+      'Print Written Aftercare Cards & 5–7 Day Structural Repair Guarantee'
+    ];
+
+    const KIT_CHECKLIST_16 = [
+      { cat: 'Equipment', item: 'Articulated Silicone Practice Hand + Bulk Clear Tips + Tip Stands' },
+      { cat: 'Equipment', item: 'Brushless High-Torque E-File (0–35,000 RPM, Forward/Reverse)' },
+      { cat: 'Equipment', item: 'Brand-Matched Dual-Wavelength UV/LED Lamp (365–405nm, Low-Heat Mode)' },
+      { cat: 'Equipment', item: 'Desktop Nail Dust Collector (Essential for Lung Health)' },
+      { cat: 'Equipment', item: '5000K–6000K Daylight Arch/Clamp Desk Lamp (For Light-Lines & Photos)' },
+      { cat: 'Implements & Bits', item: 'Stainless Steel Cuticle Pusher, Curved Nippers (3–5mm) & Pinching Tweezers' },
+      { cat: 'Implements & Bits', item: 'Fine (Red) Diamond Flame Bit + Diamond Ball Bit (Dry Prep)' },
+      { cat: 'Implements & Bits', item: 'Medium (Blue) Carbide/Ceramic Safety Bit + Fine Tapered Barrel Bit' },
+      { cat: 'Brushes', item: '100% Kolinsky Sable Acrylic Brush (#8 or #10) + #4 3D Pointed Brush' },
+      { cat: 'Brushes', item: 'Oval Gel Brush + Fine Detail Liners (7mm, 11mm, 15mm) + Ombré Brush' },
+      { cat: 'Chemistry', item: 'Pro EMA Monomer (Never MMA) + Clear, Cover Pink & Bright White Powders' },
+      { cat: 'Chemistry', item: 'HEMA-Free Base Coat, BIAB (Clear + 2 Nudes) & Crystal-Clear Hard Gel' },
+      { cat: 'Chemistry', item: 'No-Wipe High-Gloss Top Coat, Matte Top Coat & Solid 3D Sculpting Gel' },
+      { cat: 'Consumables', item: '100/180 Hand Files, 180/240 Buffers, Paper Sculpting Forms & Lint-Free Wipes' },
+      { cat: 'Consumables', item: '99% Isopropyl Alcohol, 100% Pure Acetone, pH Dehydrator & Acid-Free Primer' },
+      { cat: 'Sanitation', item: 'Health Canada DIN Disinfectant, Soaking Tray, Nitrile Gloves & Masks' }
+    ];
+
+    // =========================================================================
+    // STUDENT STATE MANAGEMENT (LOCALSTORAGE ONLY — NO ADMIN/EDIT/RESET TOOLS)
+    // =========================================================================
+    const STORAGE_KEY = 'dani_nail_academy_v1';
+    const TIP_INDEX_KEY = 'dani_academy_tip_index';
+
+    function loadState() {
+      const defaults = {
+        bonusXP: 0,
+        completedTasks: {},
+        completedLabSteps: {},
+        claimedLabs: {},
+        beads: Array(100).fill(false),
+        beadMilestones: { m20: false, m50: false, m100: false },
+        favoriteTips: {},
+        claimedTipSessions: {},
+        portfolio: {},
+        critiques: [],
+        masteredCards: {},
+        ceoChecks: {},
+        kitChecks: {},
+        highestLevel: 1
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaults,
+          ...parsed,
+          beads: Array.isArray(parsed.beads) && parsed.beads.length === 100 ? parsed.beads : defaults.beads,
+          beadMilestones: { ...defaults.beadMilestones, ...(parsed.beadMilestones || {}) }
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    let state = loadState();
+    let currentTipIdx = 0;
+    let currentTab = 'dashboard';
+    let currentPhaseFilter = 'all';
+    let currentRefTab = 'anatomy';
+    let currentTrendSub = 'labs';
+    let currentCritiqueSub = 'scorer';
+    let currentVaultCat = 'All';
+    let openWeeks = {};
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage almost full — try a smaller portfolio photo.', 'warn');
+      }
+    }
+
+    // =========================================================================
+    // WEB AUDIO API GENTLE CHIMES (NO EXTERNAL AUDIO URLS)
+    // =========================================================================
+    function playChime(type = 'xp') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = type === 'levelup' ? [523.25, 659.25, 783.99, 1046.5]
+                    : type === 'timer' ? [659.25, 880, 659.25]
+                    : [783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.001, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.1, now + i * 0.12 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATIONS (NEVER USES alert() OR confirm())
+    // =========================================================================
+    function showToast(msg, tone = 'gold') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const border = tone === 'warn' ? 'border-rose-400/50 bg-vampDark/95' : 'border-champagne/50 bg-plum/95';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border ${border} text-xs text-ivory shadow-2xl backdrop-blur-md transition-all duration-300`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // XP & LEVEL CALCULATION (FORWARD-ONLY CUMULATIVE)
+    // =========================================================================
+    function calculateTotalXP() {
+      let xp = state.bonusXP || 0;
+      // Weekly curriculum task XP
+      WEEKS_16.forEach(w => {
+        const perTask = Math.round(w.xp / w.tasks.length);
+        w.tasks.forEach((_, idx) => {
+          if (state.completedTasks[`w${w.week}_t${idx}`]) xp += perTask;
+        });
+      });
+      // Claimed Trend Boss Labs
+      TREND_LABS_7.forEach(lab => {
+        if (state.claimedLabs[lab.id]) xp += lab.xp;
+      });
+      // Portfolio completed sets (+50 XP each)
+      PORTFOLIO_12.forEach(p => {
+        if (state.portfolio[p.id]?.completed) xp += 50;
+      });
+      return Math.min(xp, 6200);
+    }
+
+    function getLevelInfo(xp) {
+      for (let i = LEVELS.length - 1; i >= 0; i--) {
+        if (xp >= LEVELS[i].min) return LEVELS[i];
+      }
+      return LEVELS[0];
+    }
+
+    function updateHeaderAndStats(checkLevelUp = true) {
+      const xp = calculateTotalXP();
+      const lvl = getLevelInfo(xp);
+
+      if (checkLevelUp && lvl.level > (state.highestLevel || 1)) {
+        state.highestLevel = lvl.level;
+        saveState();
+        document.getElementById('lvlup-title').textContent = `Level ${lvl.level}: ${lvl.title}`;
+        document.getElementById('lvlup-reward').textContent = lvl.reward;
+        const m = document.getElementById('levelup-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        playChime('levelup');
+      }
+
+      const range = Math.max(1, lvl.max - lvl.min);
+      const pct = Math.min(100, Math.round(((xp - lvl.min) / range) * 100));
+
+      document.getElementById('hdr-xp').textContent = xp.toLocaleString();
+      document.getElementById('hdr-level-badge').textContent = `Lv. ${lvl.level} • ${lvl.title}`;
+      document.getElementById('hdr-xp-fraction').textContent = `${xp.toLocaleString()} / ${lvl.max.toLocaleString()} XP`;
+      document.getElementById('hdr-xp-bar').style.width = `${pct}%`;
+      document.getElementById('hdr-reward').textContent = lvl.reward;
+
+      const totalTasksDone = Object.values(state.completedTasks).filter(Boolean).length;
+      document.getElementById('hdr-tasks').textContent = totalTasksDone;
+
+      const portfolioDone = PORTFOLIO_12.filter(p => state.portfolio[p.id]?.completed).length;
+      document.getElementById('hdr-portfolio').textContent = `${portfolioDone}/12`;
+
+      renderDashboardLevels(xp);
+      renderActiveWeekCard();
+    }
+
+    // =========================================================================
+    // AUTOMATIC "DANI'S TIP" ROTATION ON EVERY APP OPEN
+    // =========================================================================
+    function initDailyTipOnOpen() {
+      try {
+        const stored = parseInt(localStorage.getItem(TIP_INDEX_KEY), 10);
+        if (isNaN(stored)) {
+          currentTipIdx = 0;
+        } else {
+          currentTipIdx = (stored + 1) % TIPS_32.length;
+        }
+        localStorage.setItem(TIP_INDEX_KEY, String(currentTipIdx));
+      } catch (e) {
+        currentTipIdx = 0;
+      }
+      renderTipBannerAndModal();
+      openTipModal(true);
+    }
+
+    function renderTipBannerAndModal() {
+      const tip = TIPS_32[currentTipIdx];
+      const isFav = !!state.favoriteTips[tip.id];
+      const isClaimed = !!state.claimedTipSessions[tip.id];
+
+      // Dashboard Banner
+      document.getElementById('dash-tip-num').textContent = `DANI'S TIP • #${tip.id} OF 32`;
+      document.getElementById('dash-tip-cat').textContent = tip.cat;
+      document.getElementById('dash-tip-title').textContent = tip.title;
+      document.getElementById('dash-tip-hack').textContent = tip.hack;
+      document.getElementById('dash-tip-why').textContent = `Why it works: ${tip.why}`;
+      const dashFav = document.getElementById('dash-tip-fav-btn');
+      dashFav.innerHTML = isFav ? `<span class="text-champagne">&#9829;</span> <span>Saved</span>` : `<span>&#9825;</span> <span>Save Tip</span>`;
+
+      // Modal
+      document.getElementById('modal-tip-badge').textContent = `DANI'S TIP • #${tip.id} OF 32`;
+      document.getElementById('modal-tip-cat').textContent = tip.cat;
+      document.getElementById('modal-tip-title').textContent = tip.title;
+      document.getElementById('modal-tip-hack').textContent = tip.hack;
+      document.getElementById('modal-tip-why').textContent = tip.why;
+
+      const claimBtn = document.getElementById('modal-claim-btn');
+      if (isClaimed) {
+        claimBtn.textContent = '✓ +15 XP Claimed';
+        claimBtn.disabled = true;
+        claimBtn.classList.add('opacity-60');
+      } else {
+        claimBtn.textContent = '✨ Claim +15 XP';
+        claimBtn.disabled = false;
+        claimBtn.classList.remove('opacity-60');
+      }
+
+      const modFav = document.getElementById('modal-fav-btn');
+      modFav.innerHTML = isFav ? `<span class="text-champagne">&#9829;</span> Saved to Favorites` : `&#9825; Save to Favorites`;
+    }
+
+    function openTipModal() {
+      renderTipBannerAndModal();
+      const m = document.getElementById('tip-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeTipModal() {
+      const m = document.getElementById('tip-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function claimDailyTipXP() {
+      const tip = TIPS_32[currentTipIdx];
+      if (state.claimedTipSessions[tip.id]) return;
+      state.claimedTipSessions[tip.id] = true;
+      state.bonusXP = (state.bonusXP || 0) + 15;
+      saveState();
+      playChime('xp');
+      renderTipBannerAndModal();
+      updateHeaderAndStats(true);
+      showToast(`+15 XP claimed for Dani's Tip #${tip.id}!`);
+    }
+
+    function toggleCurrentTipFavorite() {
+      const tip = TIPS_32[currentTipIdx];
+      toggleTipFavorite(tip.id);
+    }
+
+    function toggleTipFavorite(id) {
+      state.favoriteTips[id] = !state.favoriteTips[id];
+      saveState();
+      renderTipBannerAndModal();
+      renderVault();
+      showToast(state.favoriteTips[id] ? 'Saved to Favorite Tips ♥' : 'Removed from Favorites');
+    }
+
+    function peekNextTip() {
+      currentTipIdx = (currentTipIdx + 1) % TIPS_32.length;
+      renderTipBannerAndModal();
+    }
+
+    function openRandomTip() {
+      currentTipIdx = Math.floor(Math.random() * TIPS_32.length);
+      openTipModal();
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer gold-btn'
+          : 'nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer text-taupe hover:text-ivory bg-obsidian/50 border border-champagne/15';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // TAB 1: DASHBOARD — ACTIVE WEEK, LEVELS, TIMER, 100-BEAD GRID
+    // =========================================================================
+    function getActiveWeekObj() {
+      for (const w of WEEKS_16) {
+        const done = w.tasks.filter((_, i) => state.completedTasks[`w${w.week}_t${i}`]).length;
+        if (done < w.tasks.length) return w;
+      }
+      return WEEKS_16[WEEKS_16.length - 1];
+    }
+
+    function renderActiveWeekCard() {
+      const w = getActiveWeekObj();
+      const done = w.tasks.filter((_, i) => state.completedTasks[`w${w.week}_t${i}`]).length;
+      const pct = Math.round((done / w.tasks.length) * 100);
+      document.getElementById('dash-week-xp').textContent = `${w.xp} XP`;
+      document.getElementById('dash-week-title').textContent = `Week ${w.week}: ${w.title}`;
+      document.getElementById('dash-week-trend').textContent = `Target Build: ${w.trend}`;
+      document.getElementById('dash-week-brief').textContent = w.brief;
+      document.getElementById('dash-week-progress-text').textContent = `${done} / ${w.tasks.length} tasks`;
+      document.getElementById('dash-week-progress-bar').style.width = `${pct}%`;
+      document.getElementById('dash-continue-btn').textContent = `Continue Week ${w.week} →`;
+    }
+
+    function jumpToActiveWeek() {
+      const w = getActiveWeekObj();
+      openWeeks[w.week] = true;
+      currentPhaseFilter = 'all';
+      renderCurriculum();
+      switchTab('curriculum');
+      setTimeout(() => {
+        const el = document.getElementById(`week-card-${w.week}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    function renderDashboardLevels(xp) {
+      const box = document.getElementById('dash-levels-list');
+      box.innerHTML = LEVELS.map(l => {
+        const unlocked = xp >= l.min;
+        return `
+          <div class="p-2.5 rounded-xl border ${unlocked ? 'border-champagne/35 bg-vamp/25' : 'border-champagne/10 bg-obsidian/50 opacity-70'} flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold ${unlocked ? 'text-champagne' : 'text-taupe'}">Lv. ${l.level} &bull; ${l.title}</div>
+              <div class="text-[10px] text-ivory/80 mt-0.5">${l.reward}</div>
+            </div>
+            <span class="text-[10px] font-semibold ${unlocked ? 'text-ivory' : 'text-taupe'} shrink-0">${l.max.toLocaleString()} XP</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Focus & Flow Timer
+    let timerTotal = 900;
+    let timerLeft = 900;
+    let timerInterval = null;
+    const RING_CIRC = 326.73;
+
+    function updateTimerUI() {
+      const mins = Math.floor(timerLeft / 60);
+      const secs = timerLeft % 60;
+      document.getElementById('timer-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const progress = timerTotal > 0 ? (timerTotal - timerLeft) / timerTotal : 0;
+      document.getElementById('timer-ring').style.strokeDashoffset = String(RING_CIRC * progress);
+    }
+
+    function setTimerPreset(seconds, label, autoStart = false) {
+      pauseTimer();
+      timerTotal = seconds;
+      timerLeft = seconds;
+      document.getElementById('timer-mode-label').textContent = label;
+      document.getElementById('timer-status').textContent = 'Ready';
+      updateTimerUI();
+      if (autoStart) startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      if (timerLeft <= 0) timerLeft = timerTotal;
+      document.getElementById('timer-status').textContent = 'In Flow';
+      timerInterval = setInterval(() => {
+        timerLeft--;
+        updateTimerUI();
+        if (timerLeft <= 0) {
+          pauseTimer();
+          document.getElementById('timer-status').textContent = 'Complete!';
+          playChime('timer');
+          showToast('Timer complete! Take a breath and inspect your work ✨');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (timerLeft > 0) document.getElementById('timer-status').textContent = 'Paused';
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerLeft = timerTotal;
+      document.getElementById('timer-status').textContent = 'Ready';
+      updateTimerUI();
+    }
+
+    // 100-Bead Acrylic Ratio Grid
+    function renderBeadGrid() {
+      const container = document.getElementById('bead-grid-container');
+      const doneCount = state.beads.filter(Boolean).length;
+      document.getElementById('bead-counter').textContent = `${doneCount} / 100`;
+
+      let html = '';
+      for (let day = 0; day < 5; day++) {
+        html += `<div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="text-[11px] font-semibold text-champagne w-14 shrink-0">Day ${day + 1}</span>
+          <div class="grid grid-cols-10 sm:grid-cols-20 gap-1.5 flex-1" style="grid-template-columns: repeat(10, minmax(0, 1fr));">`;
+        for (let b = 0; b < 20; b++) {
+          const idx = day * 20 + b;
+          const active = state.beads[idx];
+          html += `<button onclick="toggleBead(${idx})" title="Day ${day + 1} Bead ${b + 1}" class="h-6 rounded-full border transition-all cursor-pointer ${active ? 'bead-done' : 'bg-obsidian/80 border-champagne/20 hover:border-champagne/60'}"></button>`;
+        }
+        html += `</div></div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function toggleBead(idx) {
+      state.beads[idx] = !state.beads[idx];
+      const count = state.beads.filter(Boolean).length;
+
+      if (count >= 20 && !state.beadMilestones.m20) {
+        state.beadMilestones.m20 = true;
+        state.bonusXP += 30;
+        playChime('xp');
+        showToast('20 Perfect Acrylic Beads! +30 XP Awarded ✨');
+      }
+      if (count >= 50 && !state.beadMilestones.m50) {
+        state.beadMilestones.m50 = true;
+        state.bonusXP += 50;
+        playChime('xp');
+        showToast('50 Perfect Acrylic Beads! +50 XP Awarded ✨');
+      }
+      if (count >= 100 && !state.beadMilestones.m100) {
+        state.beadMilestones.m100 = true;
+        state.bonusXP += 100;
+        playChime('levelup');
+        showToast('100-Bead Ratio Challenge Mastered! +100 XP Awarded ✨');
+      }
+      saveState();
+      renderBeadGrid();
+      updateHeaderAndStats(true);
+    }
+
+    // =========================================================================
+    // TAB 2: 16-WEEK CURRICULUM & MASTER TECH REFERENCE
+    // =========================================================================
+    function setPhaseFilter(phase) {
+      currentPhaseFilter = phase;
+      renderCurriculum();
+    }
+
+    function toggleWeekCard(weekNum) {
+      openWeeks[weekNum] = !openWeeks[weekNum];
+      renderCurriculum();
+    }
+
+    function toggleWeekTask(weekNum, taskIdx) {
+      const key = `w${weekNum}_t${taskIdx}`;
+      state.completedTasks[key] = !state.completedTasks[key];
+      saveState();
+      if (state.completedTasks[key]) playChime('xp');
+      renderCurriculum();
+      updateHeaderAndStats(true);
+    }
+
+    function renderCurriculum() {
+      // Update phase buttons
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        const active = String(btn.dataset.phase) === String(currentPhaseFilter);
+        btn.className = active
+          ? 'phase-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer gold-btn border-champagne'
+          : 'phase-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer bg-plumLight text-taupe border-champagne/20 hover:text-ivory';
+      });
+
+      // Phase 5 Gate Banner
+      const w1to12 = WEEKS_16.filter(w => w.week <= 12);
+      const total12 = w1to12.reduce((a, w) => a + w.tasks.length, 0);
+      const done12 = w1to12.reduce((a, w) => a + w.tasks.filter((_, i) => state.completedTasks[`w${w.week}_t${i}`]).length, 0);
+      const pct12 = Math.round((done12 / total12) * 100);
+      document.getElementById('w1-12-pct').textContent = `${pct12}%`;
+      const gateBanner = document.getElementById('phase5-gate-banner');
+      if (currentPhaseFilter === 5 || currentPhaseFilter === 'all') {
+        gateBanner.classList.remove('hidden');
+      } else {
+        gateBanner.classList.add('hidden');
+      }
+
+      const list = WEEKS_16.filter(w => currentPhaseFilter === 'all' || w.phase === currentPhaseFilter);
+      const container = document.getElementById('curriculum-weeks-container');
+      container.innerHTML = list.map(w => {
+        const doneCount = w.tasks.filter((_, i) => state.completedTasks[`w${w.week}_t${i}`]).length;
+        const allDone = doneCount === w.tasks.length;
+        const isOpen = !!openWeeks[w.week];
+        return `
+          <div id="week-card-${w.week}" class="glass-card rounded-2xl overflow-hidden ${allDone ? 'border-champagne/45' : ''}">
+            <button onclick="toggleWeekCard(${w.week})" class="w-full p-4 sm:p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-plumLight/40 transition cursor-pointer">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${allDone ? 'bg-champagne text-obsidian' : 'bg-vamp/60 text-champagne border border-champagne/30'}">
+                    Week ${w.week} ${allDone ? '✓' : ''}
+                  </span>
+                  <span class="text-[11px] text-taupe">${w.level}</span>
+                  <span class="text-[11px] text-champagne font-semibold">${w.xp} XP</span>
+                </div>
+                <h4 class="font-editorial text-xl sm:text-2xl font-bold text-ivory">${w.title}</h4>
+                <p class="text-xs text-champagne/85">Target Build: ${w.trend}</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs font-semibold text-ivory">${doneCount}/${w.tasks.length}</span>
+                <span class="text-champagne text-lg">${isOpen ? '−' : '+'}</span>
+              </div>
+            </button>
+            ${isOpen ? `
+              <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-champagne/10 space-y-4">
+                <div class="p-3.5 rounded-xl bg-obsidian/65 border border-champagne/15 text-xs text-ivory/90 leading-relaxed">
+                  <span class="text-champagne font-semibold uppercase tracking-wider text-[10px] block mb-1">Mentor Lesson Briefing</span>
+                  ${w.brief}
+                </div>
+                <div class="space-y-2">
+                  ${w.tasks.map((t, idx) => {
+                    const checked = !!state.completedTasks[`w${w.week}_t${idx}`];
+                    return `
+                      <label class="flex items-start gap-3 p-3 rounded-xl bg-plumLight/60 hover:bg-plumLight border border-champagne/15 cursor-pointer transition">
+                        <input type="checkbox" class="luxury-check mt-0.5 shrink-0" ${checked ? 'checked' : ''} onchange="toggleWeekTask(${w.week}, ${idx})" />
+                        <span class="text-xs sm:text-sm ${checked ? 'line-through text-taupe' : 'text-ivory'}">${t}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setRefTab(key) {
+      currentRefTab = key;
+      document.querySelectorAll('.ref-tab-btn').forEach(btn => {
+        const active = btn.dataset.ref === key;
+        btn.className = active
+          ? 'ref-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer gold-btn border-champagne'
+          : 'ref-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer bg-obsidian/70 text-taupe border-champagne/20 hover:text-ivory';
+      });
+      const data = REFERENCE_TABLES[key];
+      const box = document.getElementById('ref-table-container');
+      box.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-champagne/25 text-champagne uppercase tracking-wider text-[10px]">
+              ${data.headers.map(h => `<th class="py-2.5 px-3">${h}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-champagne/10">
+            ${data.rows.map(r => `
+              <tr class="hover:bg-plumLight/40">
+                ${r.map((cell, i) => `<td class="py-2.5 px-3 ${i === 0 ? 'font-semibold text-ivory whitespace-nowrap' : 'text-taupe'}">${cell}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        ${data.note ? `<p class="mt-3 p-3 rounded-xl bg-vamp/25 border border-champagne/25 text-xs text-champagne">${data.note}</p>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TAB 3: 2026-2027 TREND BOSS LABS & 12-SET PORTFOLIO WALL
+    // =========================================================================
+    function setTrendSub(sub) {
+      currentTrendSub = sub;
+      document.getElementById('trend-sub-labs').classList.toggle('hidden', sub !== 'labs');
+      document.getElementById('trend-sub-portfolio').classList.toggle('hidden', sub !== 'portfolio');
+      document.getElementById('sub-btn-labs').className = sub === 'labs' ? 'px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer gold-btn' : 'px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-taupe hover:text-ivory';
+      document.getElementById('sub-btn-portfolio').className = sub === 'portfolio' ? 'px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer gold-btn' : 'px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-taupe hover:text-ivory';
+    }
+
+    function toggleLabStep(labId, idx) {
+      const k = `${labId}_s${idx}`;
+      state.completedLabSteps[k] = !state.completedLabSteps[k];
+      saveState();
+      renderTrendLabs();
+    }
+
+    function claimLabXP(labId) {
+      if (state.claimedLabs[labId]) return;
+      const lab = TREND_LABS_7.find(l => l.id === labId);
+      state.claimedLabs[labId] = true;
+      saveState();
+      playChime('xp');
+      renderTrendLabs();
+      updateHeaderAndStats(true);
+      showToast(`Trend Boss Lab Complete! +${lab.xp} XP Awarded ✨`);
+    }
+
+    function launchLabTimer(mins, title) {
+      setTimerPreset(mins * 60, title.slice(0, 26), true);
+      switchTab('dashboard');
+      showToast(`Started ${mins}-min timer for ${title}`);
+    }
+
+    function renderTrendLabs() {
+      const box = document.getElementById('trend-sub-labs');
+      box.innerHTML = TREND_LABS_7.map(lab => {
+        const claimed = !!state.claimedLabs[lab.id];
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-vamp/60 text-champagne border border-champagne/30">${lab.badge}</span>
+                  <span class="text-xs text-taupe">${lab.time} min &bull; +${lab.xp} XP</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-bold text-ivory mt-1">${lab.title}</h3>
+                <p class="text-xs text-taupe mt-0.5"><span class="text-champagne">Skills:</span> ${lab.skills}</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="launchLabTimer(${lab.time}, '${lab.title.replace(/'/g, "\\'")}')" class="vamp-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                  &#9201; Start ${lab.time}m Timer
+                </button>
+                <button onclick="claimLabXP('${lab.id}')" ${claimed ? 'disabled' : ''} class="${claimed ? 'bg-plumLight text-champagne border border-champagne/30 opacity-80' : 'gold-btn'} px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                  ${claimed ? '✓ XP Claimed' : `Claim +${lab.xp} XP`}
+                </button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-champagne/10 border border-champagne/35 text-xs text-ivory">
+              <span class="font-bold text-champagne uppercase tracking-wider text-[10px] block mb-0.5">✨ Dani's Easier Way</span>
+              ${lab.hack}
+            </div>
+
+            <div class="space-y-2">
+              ${lab.steps.map((s, idx) => {
+                const done = !!state.completedLabSteps[`${lab.id}_s${idx}`];
+                return `
+                  <label class="flex items-start gap-3 p-2.5 rounded-xl bg-obsidian/60 border border-champagne/10 cursor-pointer hover:border-champagne/30">
+                    <input type="checkbox" class="luxury-check mt-0.5 shrink-0" ${done ? 'checked' : ''} onchange="toggleLabStep('${lab.id}', ${idx})" />
+                    <span class="text-xs leading-relaxed ${done ? 'line-through text-taupe' : 'text-ivory/90'}">${s}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 12-Set Portfolio Trophy Wall
+    function renderPortfolioWall() {
+      const doneCount = PORTFOLIO_12.filter(p => state.portfolio[p.id]?.completed).length;
+      document.getElementById('portfolio-wall-count').textContent = `${doneCount} / 12 Completed`;
+
+      const grid = document.getElementById('portfolio-grid');
+      grid.innerHTML = PORTFOLIO_12.map(p => {
+        const entry = state.portfolio[p.id] || {};
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between ${entry.completed ? 'border-champagne/50' : ''}">
+            <div class="relative h-44 bg-obsidian flex items-center justify-center overflow-hidden border-b border-champagne/15">
+              ${entry.photo
+                ? `<img src="${entry.photo}" alt="${p.title}" class="w-full h-full object-cover" />`
+                : `<div class="text-center p-4">
+                     <div class="font-editorial text-3xl text-champagne/40">Set #${p.id}</div>
+                     <p class="text-[11px] text-taupe mt-1">Upload your finished set photo</p>
+                   </div>`
+              }
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-obsidian/80 text-champagne border border-champagne/30">${p.tier}</span>
+            </div>
+            <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-editorial text-lg font-bold text-ivory leading-snug">${p.title}</h4>
+                <p class="text-[11px] text-taupe mt-1">${p.desc}</p>
+              </div>
+              <div class="space-y-2 pt-2 border-t border-champagne/10">
+                <div class="flex items-center gap-2">
+                  <label class="flex-1 text-center py-1.5 px-2 rounded-lg bg-plumLight hover:bg-vamp/40 border border-champagne/25 text-[11px] text-ivory cursor-pointer">
+                    &#128247; ${entry.photo ? 'Change Photo' : 'Upload Photo'}
+                    <input type="file" accept="image/*" class="hidden" onchange="handlePortfolioPhoto(event, ${p.id})" />
+                  </label>
+                  <input type="number" placeholder="Mins" value="${entry.mins || ''}" onchange="updatePortfolioField(${p.id}, 'mins', this.value)" class="w-20 px-2 py-1.5 rounded-lg bg-obsidian border border-champagne/20 text-[11px] text-ivory text-center" />
+                </div>
+                <textarea rows="2" placeholder="Personal reflection notes..." onchange="updatePortfolioField(${p.id}, 'notes', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-obsidian/80 border border-champagne/15 text-[11px] text-ivory placeholder-taupe/50 focus:outline-none focus:border-champagne">${entry.notes || ''}</textarea>
+                <button onclick="togglePortfolioComplete(${p.id})" class="w-full py-2 rounded-xl text-xs font-bold cursor-pointer ${entry.completed ? 'bg-champagne/20 text-champagne border border-champagne/50' : 'gold-btn'}">
+                  ${entry.completed ? '✓ Completed (+50 XP)' : 'Mark Set Complete (+50 XP)'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updatePortfolioField(id, field, val) {
+      if (!state.portfolio[id]) state.portfolio[id] = {};
+      state.portfolio[id][field] = val;
+      saveState();
+    }
+
+    function togglePortfolioComplete(id) {
+      if (!state.portfolio[id]) state.portfolio[id] = {};
+      state.portfolio[id].completed = !state.portfolio[id].completed;
+      saveState();
+      if (state.portfolio[id].completed) {
+        playChime('xp');
+        showToast(`Portfolio Set #${id} Complete! +50 XP ✨`);
+      }
+      renderPortfolioWall();
+      updateHeaderAndStats(true);
+    }
+
+    function handlePortfolioPhoto(event, id) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxDim = 500;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.78);
+          if (!state.portfolio[id]) state.portfolio[id] = {};
+          state.portfolio[id].photo = compressed;
+          saveState();
+          renderPortfolioWall();
+          showToast(`Photo saved to Portfolio Set #${id}!`);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // TAB 4: DANI'S 32-HACK VAULT
+    // =========================================================================
+    const VAULT_CATS = ['All', 'Bookmarked Only', 'Acrylic & Bead Control', 'BIAB & Gel Mastery', 'Chrome & 2026–27 Trends', 'Line, French & 3D Art', 'Prep, E-File & Studio Flow'];
+
+    function setVaultCat(cat) {
+      currentVaultCat = cat;
+      renderVault();
+    }
+
+    function copyTipText(id) {
+      const tip = TIPS_32.find(t => t.id === id);
+      if (!tip) return;
+      const text = `Dani's Tip #${tip.id} (${tip.title}): ${tip.hack} — Why: ${tip.why}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tip copied to clipboard!');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderVault() {
+      const pills = document.getElementById('vault-cat-pills');
+      pills.innerHTML = VAULT_CATS.map(c => {
+        const active = c === currentVaultCat;
+        return `<button onclick="setVaultCat('${c}')" class="px-3 py-1 rounded-full text-[11px] font-medium border transition cursor-pointer ${active ? 'gold-btn border-champagne font-semibold' : 'bg-obsidian/70 text-taupe border-champagne/20 hover:text-ivory'}">${c}</button>`;
+      }).join('');
+
+      const q = (document.getElementById('vault-search')?.value || '').toLowerCase().trim();
+      const filtered = TIPS_32.filter(t => {
+        if (currentVaultCat === 'Bookmarked Only' && !state.favoriteTips[t.id]) return false;
+        if (currentVaultCat !== 'All' && currentVaultCat !== 'Bookmarked Only' && t.cat !== currentVaultCat) return false;
+        if (q && !(t.title.toLowerCase().includes(q) || t.hack.toLowerCase().includes(q) || t.why.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('vault-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-taupe">No tips match your filter yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const fav = !!state.favoriteTips[t.id];
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-vamp/50 text-champagne border border-champagne/30">#${t.id} &bull; ${t.cat}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="copyTipText(${t.id})" class="px-2 py-1 rounded-lg bg-obsidian/70 hover:bg-obsidian border border-champagne/20 text-[10px] text-taupe hover:text-ivory cursor-pointer">Copy</button>
+                  <button onclick="toggleTipFavorite(${t.id})" class="px-2 py-1 rounded-lg bg-obsidian/70 hover:bg-obsidian border border-champagne/20 text-xs ${fav ? 'text-champagne' : 'text-taupe'} cursor-pointer">${fav ? '♥' : '♡'}</button>
+                </div>
+              </div>
+              <h4 class="font-editorial text-xl font-bold text-ivory">${t.title}</h4>
+              <p class="text-xs text-ivory/90 leading-relaxed"><span class="text-champagne font-semibold">The Easier Way:</span> ${t.hack}</p>
+              <p class="text-[11px] text-taupe italic"><span class="not-italic text-champagne/80 font-medium">Why It Works:</span> ${t.why}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 5: 4-ANGLE CRITIQUE LAB, 3D FLASHCARDS & 5-Q QUIZ
+    // =========================================================================
+    let critiqueScores = {};
+    CRITIQUE_CRITERIA_10.forEach(c => critiqueScores[c.id] = 0);
+
+    function setCritiqueSub(sub) {
+      currentCritiqueSub = sub;
+      ['scorer', 'cards', 'quiz'].forEach(k => {
+        document.getElementById(`critique-sub-${k}`).classList.toggle('hidden', k !== sub);
+        document.getElementById(`csub-btn-${k}`).className = k === sub
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer gold-btn'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-taupe hover:text-ivory';
+      });
+    }
+
+    function setCritiqueScore(id, val) {
+      critiqueScores[id] = val;
+      renderCritiqueScorer();
+    }
+
+    function renderCritiqueScorer() {
+      const list = document.getElementById('critique-criteria-list');
+      list.innerHTML = CRITIQUE_CRITERIA_10.map((c, idx) => {
+        const val = critiqueScores[c.id] || 0;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian/65 border border-champagne/15">
+            <div>
+              <span class="text-[10px] text-champagne/80 uppercase tracking-wider">${c.group}</span>
+              <div class="text-xs font-medium text-ivory">${idx + 1}. ${c.name}</div>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              ${[0, 1, 2].map(n => `
+                <button onclick="setCritiqueScore('${c.id}', ${n})" class="w-8 h-8 rounded-lg text-xs font-bold border transition cursor-pointer ${val === n ? 'gold-btn border-champagne' : 'bg-plumLight text-taupe border-champagne/20 hover:text-ivory'}">${n}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const total = Object.values(critiqueScores).reduce((a, b) => a + b, 0);
+      document.getElementById('critique-live-score').textContent = total;
+      const badge = document.getElementById('critique-gate-badge');
+      if (total >= 16) {
+        badge.textContent = 'MASTERY PASS (16+/20) ✨';
+        badge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-champagne/20 text-champagne border border-champagne/60';
+      } else {
+        badge.textContent = 'KEEP REFINING (TARGET 16+)';
+        badge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-vamp/60 text-rose-200 border border-rose-400/30';
+      }
+
+      const needsWork = CRITIQUE_CRITERIA_10.filter(c => (critiqueScores[c.id] || 0) < 2);
+      const coach = document.getElementById('critique-coaching-box');
+      if (needsWork.length === 0) {
+        coach.innerHTML = `<p class="text-champagne font-semibold">Flawless 20/20! Celebrity-level structural and finish control.</p>`;
+      } else {
+        coach.innerHTML = needsWork.slice(0, 4).map(c => `
+          <div class="p-2.5 rounded-xl bg-obsidian/60 border border-champagne/15">
+            <span class="text-champagne font-semibold">${c.name} (${critiqueScores[c.id]}/2):</span>
+            <span class="text-ivory/85"> ${c.fix}</span>
+          </div>
+        `).join('') + (needsWork.length > 4 ? `<p class="text-[11px] text-taupe">+ ${needsWork.length - 4} more areas to polish.</p>` : '');
+      }
+    }
+
+    function saveCritiqueLog() {
+      const name = document.getElementById('critique-set-name').value.trim() || `Practice Set #${state.critiques.length + 1}`;
+      const total = Object.values(critiqueScores).reduce((a, b) => a + b, 0);
+      const win = document.getElementById('critique-win').value.trim();
+      const fix = document.getElementById('critique-fix').value.trim();
+
+      state.critiques.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString(),
+        name,
+        total,
+        win,
+        fix
+      });
+      state.bonusXP += 40;
+      saveState();
+      playChime('xp');
+      document.getElementById('critique-set-name').value = '';
+      document.getElementById('critique-win').value = '';
+      document.getElementById('critique-fix').value = '';
+      renderCritiqueHistoryAndChart();
+      updateHeaderAndStats(true);
+      showToast(`Critique saved (${total}/20)! +40 XP Awarded ✨`);
+    }
+
+    function renderCritiqueHistoryAndChart() {
+      const hist = document.getElementById('critique-history-list');
+      if (!state.critiques.length) {
+        hist.innerHTML = `<p class="text-xs text-taupe">No critique logs saved yet.</p>`;
+      } else {
+        hist.innerHTML = state.critiques.map(c => `
+          <div class="p-4 rounded-xl bg-obsidian/70 border border-champagne/20 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-ivory">${c.name}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${c.total >= 16 ? 'bg-champagne/20 text-champagne' : 'bg-vamp/50 text-rose-200'}">${c.total}/20</span>
+            </div>
+            <div class="text-[10px] text-taupe">${c.date}</div>
+            ${c.win ? `<p class="text-xs text-ivory/90"><span class="text-champagne">Win:</span> ${c.win}</p>` : ''}
+            ${c.fix ? `<p class="text-xs text-taupe"><span class="text-rose-300">Next Fix:</span> ${c.fix}</p>` : ''}
+          </div>
+        `).join('');
+      }
+
+      const chartBox = document.getElementById('critique-chart-container');
+      const pts = [...state.critiques].reverse().slice(-10);
+      if (pts.length < 1) {
+        chartBox.innerHTML = `<span class="text-xs text-taupe">Log your first critique to see your progression curve.</span>`;
+        return;
+      }
+      const w = 320, h = 130, pad = 20;
+      const stepX = pts.length > 1 ? (w - pad * 2) / (pts.length - 1) : 0;
+      const coords = pts.map((p, i) => {
+        const x = pts.length > 1 ? pad + i * stepX : w / 2;
+        const y = h - pad - ((p.total / 20) * (h - pad * 2));
+        return { x, y, total: p.total };
+      });
+      const poly = coords.map(c => `${c.x},${c.y}`).join(' ');
+      const passY = h - pad - ((16 / 20) * (h - pad * 2));
+
+      chartBox.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
+          <line x1="${pad}" y1="${passY}" x2="${w - pad}" y2="${passY}" stroke="rgba(230,195,122,0.35)" stroke-dasharray="4 4" />
+          <text x="${w - pad}" y="${passY - 4}" text-anchor="end" fill="#e6c37a" font-size="9">16/20 Pass</text>
+          ${pts.length > 1 ? `<polyline fill="none" stroke="#e6c37a" stroke-width="2.5" points="${poly}" />` : ''}
+          ${coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4" fill="#6e0d25" stroke="#e6c37a" stroke-width="2" />`).join('')}
+        </svg>
+      `;
+    }
+
+    // 3D Flashcards
+    let fcOrder = FLASHCARDS_16.map((_, i) => i);
+    let fcPos = 0;
+
+    function renderFlashcard() {
+      const card = FLASHCARDS_16[fcOrder[fcPos]];
+      document.getElementById('fc-inner').classList.remove('flipped');
+      document.getElementById('fc-counter').textContent = `Card ${fcPos + 1} of ${FLASHCARDS_16.length}`;
+      const mCount = Object.values(state.masteredCards).filter(Boolean).length;
+      document.getElementById('fc-mastered-count').textContent = `${mCount} / ${FLASHCARDS_16.length} Mastered`;
+      document.getElementById('fc-phase').textContent = card.phase;
+      document.getElementById('fc-question').textContent = card.q;
+      document.getElementById('fc-answer').textContent = card.a;
+      const btn = document.getElementById('fc-master-btn');
+      const isM = !!state.masteredCards[card.id];
+      btn.textContent = isM ? '✓ Mastered' : '✓ Mark Mastered';
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fc-inner').classList.toggle('flipped');
+    }
+    function nextFlashcard() {
+      fcPos = (fcPos + 1) % fcOrder.length;
+      renderFlashcard();
+    }
+    function prevFlashcard() {
+      fcPos = (fcPos - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    }
+    function shuffleFlashcards() {
+      fcOrder.sort(() => Math.random() - 0.5);
+      fcPos = 0;
+      renderFlashcard();
+      showToast('Flashcards shuffled!');
+    }
+    function toggleFlashcardMastered() {
+      const card = FLASHCARDS_16[fcOrder[fcPos]];
+      state.masteredCards[card.id] = !state.masteredCards[card.id];
+      saveState();
+      renderFlashcard();
+    }
+
+    // 5-Question Studio Quiz
+    let quizSet = [];
+    let quizAnswers = {};
+    let quizFinished = false;
+
+    function startNewQuiz() {
+      const pool = [...QUIZ_16].sort(() => Math.random() - 0.5);
+      quizSet = pool.slice(0, 5);
+      quizAnswers = {};
+      quizFinished = false;
+      renderQuiz();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = optIdx;
+      const answeredCount = Object.keys(quizAnswers).length;
+      if (answeredCount === quizSet.length && !quizFinished) {
+        quizFinished = true;
+        state.bonusXP += 25;
+        saveState();
+        playChime('xp');
+        updateHeaderAndStats(true);
+        showToast('5-Question Quiz Complete! +25 XP Awarded ✨');
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-body');
+      let score = 0;
+      quizSet.forEach((item, i) => {
+        if (quizAnswers[i] === item.ans) score++;
+      });
+
+      box.innerHTML = quizSet.map((item, i) => {
+        const chosen = quizAnswers[i];
+        return `
+          <div class="p-4 rounded-xl bg-obsidian/70 border border-champagne/20 space-y-2.5">
+            <div class="text-xs font-semibold text-ivory">${i + 1}. ${item.q}</div>
+            <div class="grid grid-cols-1 gap-1.5">
+              ${item.opts.map((opt, oi) => {
+                let cls = 'bg-plumLight/70 border-champagne/15 text-taupe hover:text-ivory';
+                if (chosen !== undefined) {
+                  if (oi === item.ans) cls = 'bg-emerald-900/50 border-emerald-400/60 text-emerald-100 font-semibold';
+                  else if (oi === chosen) cls = 'bg-vamp/70 border-rose-400/60 text-rose-100';
+                }
+                return `<button onclick="answerQuiz(${i}, ${oi})" class="text-left px-3 py-2 rounded-lg border text-xs transition cursor-pointer ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${chosen !== undefined ? `<p class="text-[11px] text-champagne/90 pt-1">Master Note: ${item.exp}</p>` : ''}
+          </div>
+        `;
+      }).join('') + (quizFinished ? `
+        <div class="vamp-banner rounded-xl p-4 text-center">
+          <div class="font-editorial text-2xl font-bold text-ivory">Final Score: ${score} / 5</div>
+          <p class="text-xs text-champagne mt-1">+25 XP added to your Mastery Bar!</p>
+        </div>
+      ` : '');
+    }
+
+    // =========================================================================
+    // TAB 6: STUDIO CEO HUB (CAD CALCULATOR & CHECKLISTS)
+    // =========================================================================
+    function updatePricingCalc() {
+      const cons = parseFloat(document.getElementById('calc-consumables').value) || 0;
+      const over = parseFloat(document.getElementById('calc-overhead').value) || 0;
+      const wage = parseFloat(document.getElementById('calc-wage').value) || 0;
+      const hrs = parseFloat(document.getElementById('calc-hours').value) || 1;
+      const len = parseFloat(document.getElementById('calc-length').value) || 0;
+      const art = parseFloat(document.getElementById('calc-art').value) || 0;
+
+      const hardCosts = cons + (over * hrs);
+      const total = Math.round(hardCosts + (wage * hrs) + len + art);
+      const profit = Math.max(0, total - hardCosts);
+      const hourly = profit / Math.max(0.5, hrs);
+
+      document.getElementById('calc-total').textContent = `$${total} CAD`;
+      document.getElementById('calc-costs').textContent = `$${hardCosts.toFixed(2)} CAD`;
+      document.getElementById('calc-profit').textContent = `$${profit.toFixed(2)} CAD`;
+      document.getElementById('calc-hourly').textContent = `$${hourly.toFixed(2)} / hr`;
+    }
+
+    function toggleCeoCheck(idx) {
+      state.ceoChecks[idx] = !state.ceoChecks[idx];
+      saveState();
+      renderCeoChecklists();
+    }
+
+    function toggleKitCheck(idx) {
+      state.kitChecks[idx] = !state.kitChecks[idx];
+      saveState();
+      renderCeoChecklists();
+    }
+
+    function renderCeoChecklists() {
+      const ceoDone = CEO_CHECKLIST_12.filter((_, i) => state.ceoChecks[i]).length;
+      document.getElementById('ceo-check-count').textContent = `${ceoDone} / ${CEO_CHECKLIST_12.length}`;
+      document.getElementById('ceo-checklist-container').innerHTML = CEO_CHECKLIST_12.map((item, i) => {
+        const checked = !!state.ceoChecks[i];
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-obsidian/65 border border-champagne/15 cursor-pointer hover:border-champagne/35">
+            <input type="checkbox" class="luxury-check mt-0.5 shrink-0" ${checked ? 'checked' : ''} onchange="toggleCeoCheck(${i})" />
+            <span class="text-xs ${checked ? 'line-through text-taupe' : 'text-ivory/90'}">${item}</span>
+          </label>
+        `;
+      }).join('');
+
+      const kitDone = KIT_CHECKLIST_16.filter((_, i) => state.kitChecks[i]).length;
+      document.getElementById('kit-check-count').textContent = `${kitDone} / ${KIT_CHECKLIST_16.length}`;
+      document.getElementById('kit-checklist-container').innerHTML = KIT_CHECKLIST_16.map((k, i) => {
+        const checked = !!state.kitChecks[i];
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-obsidian/65 border border-champagne/15 cursor-pointer hover:border-champagne/35">
+            <input type="checkbox" class="luxury-check mt-0.5 shrink-0" ${checked ? 'checked' : ''} onchange="toggleKitCheck(${i})" />
+            <div class="text-xs">
+              <span class="text-[10px] uppercase tracking-wider text-champagne font-semibold mr-1.5">${k.cat}</span>
+              <span class="${checked ? 'line-through text-taupe' : 'text-ivory/90'}">${k.item}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('dashboard');
+      updateTimerUI();
+      renderBeadGrid();
+      renderCurriculum();
+      setRefTab('anatomy');
+      setTrendSub('labs');
+      renderTrendLabs();
+      renderPortfolioWall();
+      renderVault();
+      setCritiqueSub('scorer');
+      renderCritiqueScorer();
+      renderCritiqueHistoryAndChart();
+      renderFlashcard();
+      startNewQuiz();
+      updatePricingCalc();
+      renderCeoChecklists();
+      updateHeaderAndStats(false);
+      initDailyTipOnOpen();
+    });
+  </script>
+</body>
+</html>
